@@ -71,6 +71,8 @@ t=tt(1.5); add(np.sin(2*np.pi*np.cumsum(220+440*(t/1.5)**2)/SR)*(t/1.5)*0.6,106.
 for k in range(5): add(tick(1200,0.12),108.6+k,0.7); add(thump(70,0.2),108.6+k,0.4)
 # sent: success chord
 for f,dt in [(587.3,0),(740,0.08),(880,0.16),(1174.7,0.24)]: add(bell(f,2.5),113.6+dt,0.22)
+# Mia est rentrée: warm chord
+for f,dt in [(349.2,0),(440,0.12),(523.3,0.24),(698.5,0.36)]: add(bell(f,3.5),122.6+dt,0.16)
 # finale resolve
 for f,dt in [(293.7,0),(440,0.1),(587.3,0.2)]: add(bell(f,4),139.0+dt,0.15)
 # --- master

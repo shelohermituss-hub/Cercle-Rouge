@@ -6,8 +6,10 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
-body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-#stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#07070A}
+body{font-family:Inter,system-ui,sans-serif;color:#0E0E10;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#F5F4F0}
+#fx{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:6;pointer-events:none}
+.ch{display:inline-block;transform-origin:0% 100%}
 .abs{position:absolute;left:0;top:0}
 .scene{position:absolute;inset:0;display:none}
 .m{display:block;overflow:hidden;padding:0.08em 0 0.2em;margin:-0.08em 0 -0.2em}
@@ -15,20 +17,20 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
 .disp{font-family:"Inter Display",Inter,sans-serif;font-weight:800;letter-spacing:-0.035em;line-height:1}
 .mono{font-family:"JetBrains Mono",monospace}
 .red{color:#E3262E}
-.mut{color:rgba(255,255,255,.55)}
+.mut{color:rgba(14,14,16,.5)}
 /* chrome */
 #chrome{position:absolute;inset:0;pointer-events:none;z-index:50}
-#actlbl{position:absolute;left:72px;top:52px;height:22px;width:900px}
-#actlbl .m{position:absolute;left:0;top:0;font:500 15px "JetBrains Mono";letter-spacing:.18em;color:rgba(255,255,255,.6)}
-#brandlbl{position:absolute;right:72px;top:52px;font:500 15px "JetBrains Mono";letter-spacing:.18em;color:rgba(255,255,255,.45)}
+#actlbl{color:rgba(14,14,16,.55);position:absolute;left:72px;top:52px;height:22px;width:900px}
+#actlbl .m{position:absolute;left:0;top:0;font:500 15px "JetBrains Mono";letter-spacing:.18em;color:inherit}
+#brandlbl{position:absolute;right:72px;top:52px;font:500 15px "JetBrains Mono";letter-spacing:.18em;color:rgba(14,14,16,.45)}
 #prog{position:absolute;left:0;bottom:0;height:4px;background:#E3262E;width:0}
-#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);z-index:40;pointer-events:none}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 60%,rgba(60,40,30,.10) 100%);z-index:40;pointer-events:none}
 #glow{position:absolute;width:1400px;height:1400px;border-radius:50%;left:0;top:0;opacity:0;filter:blur(40px)}
 /* flood */
 #flood{position:absolute;width:100px;height:100px;border-radius:50%;background:#E3262E;left:0;top:0;z-index:5}
 /* phone */
 #phone{position:absolute;left:0;top:0;width:418px;height:872px;z-index:20;transform-origin:50% 50%}
-#phone .bezel{position:absolute;inset:0;border-radius:66px;background:#0d0d10;box-shadow:0 0 0 2px #2a2a30,0 40px 120px rgba(0,0,0,.6),inset 0 0 0 2px #3a3a42}
+#phone .bezel{position:absolute;inset:0;border-radius:66px;background:#0d0d10;box-shadow:0 0 0 2px #2a2a30,0 50px 110px rgba(40,20,20,.22),0 12px 30px rgba(0,0,0,.12),inset 0 0 0 2px #3a3a42}
 #phone .scr{position:absolute;left:14px;top:14px;width:390px;height:844px;border-radius:54px;overflow:hidden;background:#F4F5F7;color:#0F1115}
 #phone .island{position:absolute;left:50%;top:12px;width:122px;height:36px;margin-left:-61px;border-radius:20px;background:#000;z-index:30}
 .sb{position:absolute;left:0;top:0;width:100%;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0;font:600 16px Inter;color:#0F1115;z-index:25}
@@ -54,23 +56,24 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
 .h1{font-size:92px}
 .h2{font-size:72px}
 .kick{font:600 16px "JetBrains Mono";letter-spacing:.2em;color:#E3262E;text-transform:uppercase}
-.para{font:400 24px Inter;color:rgba(255,255,255,.62);line-height:1.45}
-.bul{font:500 21px Inter;color:rgba(255,255,255,.8);display:flex;gap:14px;align-items:center}
+.para{font:400 24px Inter;color:rgba(14,14,16,.62);line-height:1.45}
+.bul{font:500 21px Inter;color:rgba(14,14,16,.82);display:flex;gap:14px;align-items:center}
 .bul b{width:9px;height:9px;border-radius:50%;background:#E3262E;flex:none}
-.node{position:absolute;width:330px;padding:20px 22px;border-radius:22px;background:#15171F;border:1.5px solid #2A2D38}
-.blk{position:absolute;width:300px;height:190px;border-radius:20px;background:#12141B;border:1.5px solid #2A2D38;padding:20px}
+.node{position:absolute;width:330px;padding:20px 22px;border-radius:22px;background:#fff;border:1.5px solid #E6E3DD;box-shadow:0 10px 30px rgba(40,20,20,.06)}
+.blk{position:absolute;width:300px;height:190px;border-radius:20px;background:#fff;border:1.5px solid #E6E3DD;padding:20px;box-shadow:0 10px 30px rgba(40,20,20,.07)}
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="glow"></div>
+  <canvas id="fx" width="1920" height="1080"></canvas>
 
   <!-- ===== A/B : prologue + logo ===== -->
-  <div class="scene" id="sA">
+  <div class="scene" id="sA" style="z-index:8">
     <div class="abs" id="aTxt" style="left:0;top:0;width:1920px;height:1080px">
       <div class="hl disp" id="aL1" style="left:0;width:1920px;text-align:center;top:470px;font-size:110px"><span class="m"><span class="mi">22h47.</span></span></div>
-      <div class="hl disp" id="aL2" style="left:0;width:1920px;text-align:center;top:470px;font-size:110px"><span class="m"><span class="mi">Un trajet de retour.</span></span></div>
-      <div class="hl disp" id="aL3" style="left:0;width:1920px;text-align:center;top:470px;font-size:110px"><span class="m"><span class="mi">Une rue vide.</span></span></div>
+      <div class="hl disp" id="aL2" style="left:0;width:1920px;text-align:center;top:470px;font-size:110px"><span class="m"><span class="mi">Mia, 15 ans, rentre à pied.</span></span></div>
+      <div class="hl disp" id="aL3" style="left:0;width:1920px;text-align:center;top:470px;font-size:110px"><span class="m"><span class="mi">La rue est vide.</span></span></div>
       <div class="hl disp" id="aL4" style="left:0;width:1920px;text-align:center;top:455px;font-size:128px"><span class="m"><span class="mi">Et si quelqu’un <span class="red">veillait</span>&nbsp;?</span></span></div>
     </div>
   </div>
@@ -92,7 +95,7 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
   </div>
 
   <!-- ===== C : constat (fond rouge) ===== -->
-  <div class="scene" id="sC" style="z-index:8">
+  <div class="scene" id="sC" style="z-index:8;color:#fff">
     <div class="hl" style="left:150px;top:200px">
       <div class="kick" id="cK" style="color:rgba(255,255,255,.75)"><span class="m"><span class="mi">Le constat</span></span></div>
     </div>
@@ -113,33 +116,33 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
   <!-- cascade network (F2) -->
   <div class="scene" id="sNet" style="z-index:12">
     <svg class="abs" width="1920" height="1080" style="overflow:visible">
-      <path id="nP1" d="M 1150 600 C 1290 600, 1290 330, 1410 330" fill="none" stroke="#3A3E4C" stroke-width="3"/>
-      <path id="nP2" d="M 1150 600 C 1290 600, 1290 560, 1410 560" fill="none" stroke="#3A3E4C" stroke-width="3"/>
-      <path id="nP3" d="M 1150 600 C 1290 600, 1290 790, 1410 790" fill="none" stroke="#3A3E4C" stroke-width="3"/>
+      <path id="nP1" d="M 1150 600 C 1290 600, 1290 330, 1410 330" fill="none" stroke="#D5D2CB" stroke-width="3"/>
+      <path id="nP2" d="M 1150 600 C 1290 600, 1290 560, 1410 560" fill="none" stroke="#D5D2CB" stroke-width="3"/>
+      <path id="nP3" d="M 1150 600 C 1290 600, 1290 790, 1410 790" fill="none" stroke="#D5D2CB" stroke-width="3"/>
       <path id="nA1" d="M 1150 600 C 1290 600, 1290 330, 1410 330" fill="none" stroke="#E3262E" stroke-width="4" pathLength="1"/>
       <path id="nA2" d="M 1150 600 C 1290 600, 1290 560, 1410 560" fill="none" stroke="#E3262E" stroke-width="4" pathLength="1"/>
       <path id="nA3" d="M 1150 600 C 1290 600, 1290 790, 1410 790" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="0.02 0.015" pathLength="1"/>
-      <circle id="nD1" r="9" fill="#fff"/><circle id="nD2" r="9" fill="#fff"/><circle id="nD3" r="9" fill="#F59E0B"/>
+      <circle id="nD1" r="9" fill="#E3262E"/><circle id="nD2" r="9" fill="#E3262E"/><circle id="nD3" r="9" fill="#F59E0B"/>
     </svg>
-    <div class="node" id="nN1" style="left:1420px;top:270px"><div class="row"><div style="width:52px;height:52px;border-radius:50%;background:#2563EB;font:700 22px Inter;display:flex;align-items:center;justify-content:center">J</div><div><div style="font:700 24px Inter">Jean · Papa</div><div class="mut" style="font:500 16px Inter">Français</div></div></div><div class="pill" id="nB1" style="margin-top:14px;background:rgba(34,197,94,.15);color:#4ADE80">✓ Notification reçue</div></div>
-    <div class="node" id="nN2" style="left:1420px;top:500px"><div class="row"><div style="width:52px;height:52px;border-radius:50%;background:#16A34A;font:700 22px Inter;display:flex;align-items:center;justify-content:center">N</div><div><div style="font:700 24px Inter">Nadège</div><div class="mut" style="font:500 16px Inter">Kreyòl ayisyen</div></div></div><div class="pill" id="nB2" style="margin-top:14px;background:rgba(34,197,94,.15);color:#4ADE80">✓ Notification reçue</div></div>
-    <div class="node" id="nN3" style="left:1420px;top:730px"><div class="row"><div style="width:52px;height:52px;border-radius:50%;background:#D97706;font:700 22px Inter;display:flex;align-items:center;justify-content:center">P</div><div><div style="font:700 24px Inter">Paul</div><div class="mut" style="font:500 16px Inter">English</div></div></div><div class="pill" id="nB3" style="margin-top:14px;background:rgba(245,158,11,.15);color:#FBBF24">Pas d’Internet → SMS livré ✓</div></div>
+    <div class="node" id="nN1" style="left:1420px;top:270px"><div class="row"><div style="color:#fff;width:52px;height:52px;border-radius:50%;background:#2563EB;font:700 22px Inter;display:flex;align-items:center;justify-content:center">J</div><div><div style="font:700 24px Inter">Jean · Papa</div><div class="mut" style="font:500 16px Inter">Français</div></div></div><div class="pill" id="nB1" style="margin-top:14px;background:#DCFCE7;color:#15803D">✓ Notification reçue</div></div>
+    <div class="node" id="nN2" style="left:1420px;top:500px"><div class="row"><div style="color:#fff;width:52px;height:52px;border-radius:50%;background:#16A34A;font:700 22px Inter;display:flex;align-items:center;justify-content:center">N</div><div><div style="font:700 24px Inter">Nadège</div><div class="mut" style="font:500 16px Inter">Kreyòl ayisyen</div></div></div><div class="pill" id="nB2" style="margin-top:14px;background:#DCFCE7;color:#15803D">✓ Notification reçue</div></div>
+    <div class="node" id="nN3" style="left:1420px;top:730px"><div class="row"><div style="color:#fff;width:52px;height:52px;border-radius:50%;background:#D97706;font:700 22px Inter;display:flex;align-items:center;justify-content:center">P</div><div><div style="font:700 24px Inter">Paul</div><div class="mut" style="font:500 16px Inter">English</div></div></div><div class="pill" id="nB3" style="margin-top:14px;background:#FEF3C7;color:#B45309">Pas d’Internet → SMS livré ✓</div></div>
   </div>
 
   <!-- waveform (G) -->
   <div class="scene" id="sWave" style="z-index:12">
     <svg class="abs" id="wSvg" width="1920" height="1080" style="overflow:visible">
       <defs><clipPath id="wClip"><rect id="wClipR" x="140" y="380" width="0" height="500"/></clipPath></defs>
-      <line x1="140" y1="840" x2="1100" y2="840" stroke="#2A2D38" stroke-width="2"/>
+      <line x1="140" y1="840" x2="1100" y2="840" stroke="#D5D2CB" stroke-width="2"/>
       <line id="wThr" x1="140" y1="560" x2="1100" y2="560" stroke="#E3262E" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>
       <text x="1100" y="548" text-anchor="end" fill="#E3262E" font-family="JetBrains Mono" font-size="15" letter-spacing="2">SEUIL D’ATTENTION</text>
-      <path id="wLine" clip-path="url(#wClip)" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
-      <path id="wLine2" clip-path="url(#wClip)" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+      <path id="wLine" clip-path="url(#wClip)" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linejoin="round"/>
+      <path id="wLine2" clip-path="url(#wClip)" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linejoin="round"/>
     </svg>
-    <div class="pill abs" id="wTag1" style="background:#1E2029;color:#C7CBD6;font-size:17px;padding:10px 16px">🔊 Klaxon isolé · sans suite</div>
-    <div class="pill abs" id="wTag2" style="background:rgba(34,197,94,.14);color:#4ADE80;font-size:17px;padding:10px 16px">Aucune alerte envoyée</div>
-    <div class="pill abs" id="wTag3" style="background:#2A1215;color:#FCA5A5;font-size:17px;padding:10px 16px">Cri</div>
-    <div class="pill abs" id="wTag4" style="background:#2A1215;color:#FCA5A5;font-size:17px;padding:10px 16px">Choc</div>
+    <div class="pill abs" id="wTag1" style="background:#ECEAE5;color:#3A3A40;font-size:17px;padding:10px 16px">🔊 Klaxon isolé · sans suite</div>
+    <div class="pill abs" id="wTag2" style="background:#DCFCE7;color:#15803D;font-size:17px;padding:10px 16px">Aucune alerte envoyée</div>
+    <div class="pill abs" id="wTag3" style="background:#FDE7E8;color:#B91C1C;font-size:17px;padding:10px 16px">Cri</div>
+    <div class="pill abs" id="wTag4" style="background:#FDE7E8;color:#B91C1C;font-size:17px;padding:10px 16px">Choc</div>
     <div class="pill abs" id="wTag5" style="background:#E3262E;color:#fff;font-size:17px;padding:10px 16px">Signaux croisés → on vous demande d’abord</div>
     <!-- secret phrase -->
     <div class="abs disp" id="qTxt" style="left:140px;top:500px;font-size:84px;width:1100px;line-height:1.08"></div>
@@ -152,9 +155,13 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
     <svg class="abs" width="1920" height="1080"><g id="chLinks"></g></svg>
     <div id="chBlocks"></div>
     <div class="abs" id="chBtn" style="left:810px;top:830px;width:300px;height:64px;border-radius:18px;border:2px solid #E3262E;color:#FF6B6B;font:600 20px Inter;display:flex;align-items:center;justify-content:center">Effacer l’historique</div>
-    <div class="abs" id="chDone" style="left:0;width:1920px;top:560px;text-align:center;font:600 26px Inter;color:rgba(255,255,255,.7)">Historique effacé. Rien ne reste sans votre accord.</div>
+    <div class="abs" id="chDone" style="left:0;width:1920px;top:560px;text-align:center;font:600 26px Inter;color:rgba(14,14,16,.7)">Historique effacé. Rien ne reste sans votre accord.</div>
   </div>
 
+  <div class="scene" id="sMia" style="z-index:12">
+    <div class="abs disp" id="miaT" style="left:0;width:1920px;top:430px;text-align:center;font-size:150px"><span class="m"><span class="mi">Mia est rentrée.</span></span></div>
+    <div class="abs mono" id="miaS" style="left:0;width:1920px;top:640px;text-align:center;font-size:20px;letter-spacing:.2em;color:rgba(14,14,16,.55)">22H58 · JEAN ÉTAIT LÀ EN 6 MINUTES · LES PREUVES SONT EN SÉCURITÉ</div>
+  </div>
   <!-- finale -->
   <div class="scene" id="sJ" style="z-index:31">
     <div class="abs" id="jTag" style="left:0;width:1920px;top:560px;text-align:center"><div class="disp" style="font-size:64px"><span class="m"><span class="mi">Protéger plus tôt, <span class="red">sans jamais trahir.</span></span></span></div></div>
@@ -163,13 +170,13 @@ body{font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:an
       <div class="node" style="position:relative;width:440px"><div class="kick">Confiance</div><div style="font:600 23px Inter;margin-top:10px;line-height:1.3">Chaîne familiale<br><span class="mut">+ SMS hors-ligne</span></div></div>
       <div class="node" style="position:relative;width:440px"><div class="kick">Justice</div><div style="font:600 23px Inter;margin-top:10px;line-height:1.3">Preuves factuelles<br><span class="mut">pour tous</span></div></div>
     </div>
-    <div class="abs mono" id="jFoot" style="left:0;width:1920px;top:930px;text-align:center;font-size:17px;letter-spacing:.14em;color:rgba(255,255,255,.55)">PRÊT POUR LE DÉPLOIEMENT MOBILE · LES COLLECTIVITÉS · LES PARTENAIRES</div>
+    <div class="abs mono" id="jFoot" style="left:0;width:1920px;top:930px;text-align:center;font-size:17px;letter-spacing:.14em;color:rgba(14,14,16,.55)">PRÊT POUR LE DÉPLOIEMENT MOBILE · LES COLLECTIVITÉS · LES PARTENAIRES</div>
   </div>
 
   <div id="flood"></div>
 
   <!-- countdown (H) -->
-  <div class="scene" id="sCount" style="z-index:9">
+  <div class="scene" id="sCount" style="z-index:9;color:#fff">
     <svg class="abs" width="1920" height="1080">
       <circle cx="960" cy="500" r="230" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="14"/>
       <circle id="cdRing" cx="960" cy="500" r="230" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" pathLength="1" transform="rotate(-90 960 500)"/>
@@ -217,11 +224,14 @@ function spring(x,f=1.5,z=0.72){ if(x<=0) return 0; const w=2*Math.PI*f, wd=w*Ma
 function kf(t,fr,ease=eio){ if(t<=fr[0][0]) return fr[0][1]; for(let i=0;i<fr.length-1;i++){const [t0,v0]=fr[i],[t1,v1]=fr[i+1]; if(t<=t1){const k=ease((t-t0)/(t1-t0)); return Array.isArray(v0)?v0.map((v,j)=>lerp(v,v1[j],k)):lerp(v0,v1,k);} } return fr[fr.length-1][1]; }
 function tf(el,x=0,y=0,s=1,o=1,r=0){ el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity=o; }
 // mask line: rises in at tin, exits up at tout
-function mask(el,t,tin,tout=1e9,dir=1){ const mi=el.classList.contains('mi')?el:el.querySelector('.mi'); let y; if(t<tout){ y=(1-spring(t-tin,1.3,0.8))*160; } else { y=-160*eio((t-tout)/0.45); } if(t<tin) y=160; mi.style.transform=`translateY(${y}%)`; }
+function mask(el,t,tin,tout=1e9,dir=1){ const mi=el.classList.contains('mi')?el:el.querySelector('.mi');
+  if(mi._ch){ const n=mi._ch.length; mi._ch.forEach((c,i)=>{ let y,r=0,o=1; const st=Math.min(0.022,0.5/n); if(t<tout){ const k=spring(t-tin-i*st,1.35,0.62); y=(1-k)*135; r=(1-k)*16; if(t<tin+i*st) {y=135;r=16;} } else { const k=eio((t-tout-i*st*0.6)/0.42); y=-135*k; r=-8*k; } c.style.transform=`translateY(${y}%) rotate(${r}deg)`; }); mi.style.transform='none'; return; } let y; if(t<tout){ y=(1-spring(t-tin,1.3,0.8))*160; } else { y=-160*eio((t-tout)/0.45); } if(t<tin) y=160; mi.style.transform=`translateY(${y}%)`; }
 function show(el,on){ el.style.display=on?'block':'none'; }
+function splitChars(root){ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n=>{ if(n.parentElement.tagName==='I') return; const frag=document.createDocumentFragment(); [...n.textContent].forEach(c=>{const sp=document.createElement('span'); sp.className='ch'; sp.textContent=c===' '?'\u00A0':c; frag.appendChild(sp);}); n.replaceWith(frag); }); }
 
 /* ---------- ACT LABELS ---------- */
-const ACTS=[[0,'PROLOGUE'],[15,'ACTE I · LE CONSTAT'],[27,'ACTE II · LA PROMESSE EN 4 PRINCIPES'],[55,'ACTE III · CONFIGURATION EN 5 ÉTAPES'],[70,'ACTE IV · PROTECTION ACTIVE'],[88,'ACTE V · LE VEILLEUR — IA LOCALE'],[105,'ACTE VI · RÉPONSE D’URGENCE'],[125,'ACTE VII · PREUVES & CONFIDENTIALITÉ'],[137,'ÉPILOGUE']];
+const ACTS=[[0,'PROLOGUE'],[15,'ACTE I · LE CONSTAT'],[27,'ACTE II · LA PROMESSE EN 4 PRINCIPES'],[55,'ACTE III · CONFIGURATION EN 5 ÉTAPES'],[70,'ACTE IV · PROTECTION ACTIVE'],[88,'ACTE V · LE VEILLEUR — IA LOCALE'],[105,'ACTE VI · RÉPONSE D’URGENCE'],[122.4,'MIA EST RENTRÉE'],[125,'ACTE VII · PREUVES & CONFIDENTIALITÉ'],[137,'ÉPILOGUE']];
 ACTS.forEach((a,i)=>{const d=document.createElement('span');d.className='m';d.innerHTML=`<span class="mi">${a[1]}</span>`;$('actlbl').appendChild(d);});
 
 /* ---------- LEFT HEADLINES (D..I) ---------- */
@@ -238,7 +248,7 @@ const HL=[
  [93.8,99.4,'Veilleur · fusion de signaux','Signaux croisés ?','38 s pour répondre.','',[]],
  [99.6,104.6,'Veilleur · phrase secrète','Une phrase banale.','Alerte silencieuse.','',[]],
  [105.4,107.0,'SOS · maintien 1,5 s','Urgence réelle ?','Maintenez 1,5 s.','Un geste intentionnel prévient les proches et chiffre les preuves.',[]],
- [115.6,124.4,'Réponse structurée','Alerte envoyée.','Jean arrive (6 min).','Accusés de réception horodatés. Le 114 reste à portée immédiate.',['Notification push + SMS livré','Désarmement uniquement par code PIN ou biométrie']],
+ [115.6,122.0,'Réponse structurée','Alerte envoyée.','Jean arrive (6 min).','Accusés de réception horodatés. Le 114 reste à portée immédiate.',['Notification push + SMS livré','Désarmement uniquement par code PIN ou biométrie']],
  [125.4,131.0,'Journal chaîné','Chaque fait ?','Prouvé et chaîné.','',[]],
  [131.2,136.0,'Rétention maîtrisée · 30 jours','Vos données ?','Effaçables en 1 clic.','',[]],
 ];
@@ -249,16 +259,16 @@ HL.forEach((h,i)=>{
   let html=`<div class="kick"><span class="m"><span class="mi">${h[2]}</span></span></div><div style="height:22px"></div>`;
   html+=`<div class="disp h1"><span class="m"><span class="mi">${h[3]}</span></span></div>`;
   html+=`<div class="disp h1 red"><span class="m"><span class="mi">${h[4]}</span></span></div>`;
-  if(h[5]) html+=`<div class="para" style="margin-top:34px;width:720px"><span class="m"><span class="mi">${h[5]}</span></span></div>`;
+  if(h[5]) html+=`<div class="para" style="margin-top:34px;width:640px"><span class="m"><span class="mi">${h[5]}</span></span></div>`;
   h[6].forEach(b=>html+=`<div class="bul" style="margin-top:16px"><span class="m" style="display:flex;gap:14px;align-items:center"><span class="mi" style="display:flex;gap:14px;align-items:center"><b></b>${b}</span></span></div>`);
   d.innerHTML=html; hlRoot.appendChild(d);
 });
 // setup steps list
 const STEPS=['Profil adaptatif & protection des mineurs','Adulte référent invité par SMS','Code PIN : annulation forcée impossible','Phrase secrète vocale','Accords de confidentialité'];
 const stepList=document.createElement('div'); stepList.className='hl'; stepList.style.left='150px'; stepList.style.top='560px';
-STEPS.forEach((s,i)=>{const r=document.createElement('div'); r.className='row'; r.style.cssText='margin-bottom:22px;font:500 25px Inter;gap:18px'; r.innerHTML=`<div class="sc" style="width:40px;height:40px;border-radius:50%;border:2px solid #3A3E4C;display:flex;align-items:center;justify-content:center;font:600 17px JetBrains Mono;flex:none">${i+1}</div><span class="st">${s}</span>`; stepList.appendChild(r);});
+STEPS.forEach((s,i)=>{const r=document.createElement('div'); r.className='row'; r.style.cssText='margin-bottom:22px;font:500 25px Inter;gap:18px'; r.innerHTML=`<div class="sc" style="width:40px;height:40px;border-radius:50%;border:2px solid #CFCBC3;display:flex;align-items:center;justify-content:center;font:600 17px JetBrains Mono;flex:none">${i+1}</div><span class="st">${s}</span>`; stepList.appendChild(r);});
 hlRoot.appendChild(stepList);
-const clock=document.createElement('div'); clock.className='hl mono'; clock.style.cssText='left:150px;top:1000px;font-size:18px;letter-spacing:.14em;color:rgba(255,255,255,.5)'; hlRoot.appendChild(clock);
+const clock=document.createElement('div'); clock.className='hl mono'; clock.style.cssText='left:150px;top:1000px;font-size:18px;letter-spacing:.14em;color:rgba(14,14,16,.5)'; hlRoot.appendChild(clock);
 
 /* ---------- PHONE SCREENS ---------- */
 const LOGO=(n)=>`<svg width="${n}" height="${n}" viewBox="-50 -50 100 100"><path d="M 30.64 -25.71 A 40 40 0 1 0 30.64 25.71" fill="none" stroke="#A3191E" stroke-width="10" stroke-linecap="round"/><path d="M 19.09 -19.09 A 27 27 0 1 0 19.09 19.09" fill="none" stroke="#E3262E" stroke-width="9" stroke-linecap="round"/><circle r="11" fill="#E3262E"/></svg>`;
@@ -359,7 +369,7 @@ const SCHED=[['home',26.6,35.0],['ecoute',35.0,41.5],['map',41.5,48.0],['veil',4
 /* ---------- CHAIN ---------- */
 const CH=[['21:04:10','Protection activée','9f2c…e1a4','0000…0000'],['21:11:42','Son reconnu : cri','4a7b…93d0','9f2c…e1a4'],['21:11:43','Réflexion du Veilleur','c81e…07ff','4a7b…93d0'],['21:12:01','SOS maintenu 1,5 s','02d9…b6c2','c81e…07ff'],['21:12:07','Alerte livrée · 3 proches','e55a…41b8','02d9…b6c2']];
 CH.forEach((c,i)=>{const d=document.createElement('div'); d.className='blk'; d.id='blk'+i; d.style.left=(150+i*330)+'px'; d.style.top='520px';
- d.innerHTML=`<div class="mono" style="font-size:15px;color:#E3262E;letter-spacing:.1em">BLOC ${String(i+1).padStart(2,'0')} · ${c[0]}</div><div style="font:700 23px Inter;margin-top:14px;line-height:1.2">${c[1]}</div><div class="mono" style="font-size:13px;color:rgba(255,255,255,.45);margin-top:18px;line-height:1.7">sha256 ${c[2]}<br>préc. ${c[3]}</div>`; $('chBlocks').appendChild(d);
+ d.innerHTML=`<div class="mono" style="font-size:15px;color:#E3262E;letter-spacing:.1em">BLOC ${String(i+1).padStart(2,'0')} · ${c[0]}</div><div style="font:700 23px Inter;margin-top:14px;line-height:1.2">${c[1]}</div><div class="mono" style="font-size:13px;color:rgba(14,14,16,.45);margin-top:18px;line-height:1.7">sha256 ${c[2]}<br>préc. ${c[3]}</div>`; $('chBlocks').appendChild(d);
  if(i<4){const l=document.createElementNS('http://www.w3.org/2000/svg','line'); l.setAttribute('x1',150+i*330+300); l.setAttribute('x2',150+(i+1)*330); l.setAttribute('y1',615); l.setAttribute('y2',615); l.setAttribute('stroke','#E3262E'); l.setAttribute('stroke-width','4'); l.id='lnk'+i; $('chLinks').appendChild(l);} });
 
 /* ---------- SEEDED HELPERS ---------- */
@@ -385,18 +395,132 @@ function cursorDo(t,taps,moves,vis,cur,rip){
   tf(cur,x,y,1-0.25*press,o); if(rp>=0){tf(rip,rx,ry,1+rp*2.4,(1-rp)*o);} else rip.style.opacity=0;
 }
 
+/* ---------- HYPNOTIC FX LAYER (canvas) ---------- */
+const CV=document.getElementById('fx'), X=CV.getContext('2d');
+const RED='227,38,46', INK='14,14,16', WHITE='255,255,255';
+function ringsOut(cx,cy,t,{gap=70,speed=35,max=1300,col=RED,a=0.3,w=1.5,inward=false}={}){
+  X.lineWidth=w; let off=((t*speed)%gap+gap)%gap; if(inward) off=gap-off;
+  for(let r=off;r<max;r+=gap){ const al=a*Math.pow(1-r/max,1.4); if(al<=0.003) continue; X.strokeStyle=`rgba(${col},${al})`; X.beginPath(); X.arc(cx,cy,Math.max(0.1,r),0,6.2832); X.stroke(); } }
+function dashRing(cx,cy,r,t,{dash=[4,10],speed=20,col=INK,a=0.25,w=2}={}){ X.save(); X.setLineDash(dash); X.lineDashOffset=-t*speed; X.lineWidth=w; X.strokeStyle=`rgba(${col},${a})`; X.beginPath(); X.arc(cx,cy,r,0,6.2832); X.stroke(); X.restore(); }
+function halftone(t,{col=INK,a=0.09,base=1.1,amp=7,fx=960,fy=540,lens=260,wave=1.6,wspeed=2.4,sp=30,collapse=0}={}){
+  X.fillStyle=`rgba(${col},${a})`; X.beginPath();
+  for(let y=sp/2;y<1080;y+=sp) for(let x=sp/2;x<1920;x+=sp){
+    let px=x, py=y; if(collapse>0){ px=lerp(x,fx,collapse); py=lerp(y,fy,collapse); }
+    const d=Math.hypot(px-fx,py-fy); let r=base+amp*Math.exp(-(d/lens)*(d/lens))+wave*(0.5+0.5*Math.sin(d*0.022-t*wspeed));
+    r*= (1-collapse*0.7); if(r<0.25) continue; X.moveTo(px+r,py); X.arc(px,py,r,0,6.2832); }
+  X.fill(); }
+function orbitText(cx,cy,r,text,rot,{font='600 17px "JetBrains Mono"',col=INK,a=0.6,hi=null,hiCol=RED,track=6}={}){
+  X.save(); X.translate(cx,cy); X.font=font; X.textAlign='center'; X.textBaseline='middle'; let ang=rot;
+  [...text].forEach((c,i)=>{ const w=X.measureText(c).width+track; const da=w/r; ang+=da/2; X.save(); X.rotate(ang); X.translate(0,-r); X.fillStyle=(hi&&i>=hi[0]&&i<hi[1])?`rgba(${hiCol},1)`:`rgba(${col},${a})`; X.fillText(c,0,0); X.restore(); ang+=da/2; });
+  X.restore(); }
+function tunnel(cx,cy,z,{c1=`rgb(${RED})`,c2='#F5F4F0',a=1}={}){
+  X.save(); X.globalAlpha=a; const rings=[]; for(let k=-6;k<26;k++){ const r=6*Math.pow(1.32,k+z); if(r>2600) continue; rings.push([r,k]); }
+  rings.sort((p,q)=>q[0]-p[0]).forEach(([r,k])=>{ X.fillStyle=((k%2)+2)%2?c1:c2; X.beginPath(); X.arc(cx,cy,r,0,6.2832); X.fill(); }); X.restore(); }
+function radar(cx,cy,R,ang,a=0.22){ const g=X.createConicGradient(ang-0.9,cx,cy); g.addColorStop(0,`rgba(${RED},0)`); g.addColorStop(0.143,`rgba(${RED},${a})`); g.addColorStop(0.1435,`rgba(${RED},0)`); g.addColorStop(1,`rgba(${RED},0)`);
+  X.fillStyle=g; X.beginPath(); X.arc(cx,cy,R,0,6.2832); X.fill(); X.strokeStyle=`rgba(${RED},${a*2.2})`; X.lineWidth=2; X.beginPath(); X.moveTo(cx,cy); X.lineTo(cx+R*Math.cos(ang),cy+R*Math.sin(ang)); X.stroke(); }
+function spiral(cx,cy,t,{n=420,scale=11,col=RED,a=0.5,rot=0}={}){ X.fillStyle=`rgba(${col},${a})`; X.beginPath(); const ga=2.39996;
+  for(let i=1;i<n;i++){ const r=scale*Math.sqrt(i), th=i*ga+rot; const s=1.2+2.2*(0.5+0.5*Math.sin(i*0.05-t*3)); const x=cx+r*Math.cos(th), y=cy+r*Math.sin(th); X.moveTo(x+s,y); X.arc(x,y,s,0,6.2832);} X.fill(); }
+function segRing(cx,cy,r,segs,fill,t){ const gap=0.08; for(let i=0;i<segs;i++){ const a0=-Math.PI/2+i*2*Math.PI/segs+gap/2, a1=a0+2*Math.PI/segs-gap; X.lineWidth=10; X.lineCap='round'; X.strokeStyle=`rgba(${INK},0.08)`; X.beginPath(); X.arc(cx,cy,r,a0,a1); X.stroke(); const f=clamp(fill-i); if(f>0){ X.strokeStyle=`rgb(${RED})`; X.beginPath(); X.arc(cx,cy,r,a0,a0+(a1-a0)*eo(f)); X.stroke(); } } }
+
+function fx(t){
+  X.clearRect(0,0,1920,1080);
+  // --- PROLOGUE 0..15 : heartbeat dot, rings, orbit, spiral
+  if(t<15.2){
+    const dy=kf(t,[[0,0],[0.9,0],[1.6,-260],[8.4,-260],[9.0,0]]); const lx=kf(t,[[10.4,960],[11.4,600]]); const cy=540+dy, cx=lx;
+    const fade=1-P(t,13.6,14.2);
+    halftone(t,{fx:cx,fy:cy,a:0.07*fade,lens:220,amp:5});
+    // heartbeat rings: each beat emits a ring
+    for(let k=0;k<12;k++){ const b=0.6+k*1.25; const age=t-b; if(age<0||age>3.2) continue; const r=14+age*190*(1-Math.exp(-age*1.5))/1; X.lineWidth=2.2*(1-age/3.2); X.strokeStyle=`rgba(${RED},${0.55*(1-age/3.2)*fade})`; X.beginPath(); X.arc(cx,cy,r,0,6.2832); X.stroke(); }
+    if(t>1.0&&t<9.0){ const o=P(t,1.0,1.8)*(1-P(t,8.2,9.0)); orbitText(cx,cy,95,'VEILLE · TRAJET · CERCLE · VEILLEUR · NUIT · RETOUR · ',t*0.35,{a:0.55*o,font:'600 13px "JetBrains Mono"',track:3}); dashRing(cx,cy,130,t,{a:0.22*o,dash:[2,8],speed:-14}); dashRing(cx,cy,160,t,{a:0.14*o,dash:[22,14],speed:9}); }
+    if(t>=9.0&&t<14.4){ const o=P(t,9.4,10.4)*(1-P(t,13.4,14.2)); const sc=kf(t,[[9.2,1.25],[10.4,1.25],[11.4,1]]);
+      dashRing(cx,cy,175*sc,t,{a:0.3*o,dash:[2,9],speed:16}); dashRing(cx,cy,215*sc,t,{a:0.18*o,dash:[30,16],speed:-10}); ringsOut(cx,cy,t,{a:0.18*o,gap:90,speed:30,max:1500,w:1.2});
+      orbitText(cx,cy,250*sc,'PROTÉGER PLUS TÔT · SANS JAMAIS TRAHIR · PROTÉGER PLUS TÔT · SANS JAMAIS TRAHIR · ',-t*0.18,{a:0.5*o,font:'600 14px "JetBrains Mono"',track:4}); }
+    if(t>=13.6&&t<15.1){ const z=eio(P(t,13.6,15.0))*14; tunnel(600,540,z,{a:P(t,13.6,13.9)}); }
+  }
+  // --- CONSTAT on red 15..26.6
+  if(t>=15&&t<26.9){ const o=P(t,15.0,15.6)*(1-P(t,25.8,26.4));
+    halftone(t,{col:WHITE,a:0.22*o,base:1.0,amp:9,fx:960+500*Math.cos(t*0.4),fy:540+260*Math.sin(t*0.53),lens:300,wave:2.2,wspeed:3});
+    ringsOut(1550,800,t,{col:WHITE,a:0.25*o,gap:80,speed:40,max:1100});
+    if(t>25.8){ const k=P(t,25.8,26.9); ringsOut(1300,880,t,{col:RED,a:0.5*k*(1-P(t,26.6,26.9)),gap:60,speed:120,max:900,inward:true,w:2}); }
+  }
+  // phone centre for later scenes
+  const pcx=kf(t,[[26.4,1300],[78.0,1300],[79.5,985],[87.3,985],[88.5,1300]]), pcy=540;
+  // --- PRINCIPLES 27..55 : orbit rings behind phone
+  if(t>=26.8&&t<55.6){ const o=P(t,26.8,28.0)*(1-P(t,55.0,55.6));
+    halftone(t,{a:0.06*o,fx:pcx,fy:pcy,lens:380,amp:4,wave:1.4});
+    ringsOut(pcx,pcy,t,{a:0.16*o,gap:110,speed:22,max:1400,w:1.2});
+    dashRing(pcx,pcy,430,t,{a:0.25*o,dash:[2,10],speed:12}); dashRing(pcx,pcy,520,t,{a:0.12*o,dash:[40,22],speed:-8});
+    const words='CONSENTEMENT  ·  CONFIDENTIALITÉ  ·  POSITION CIBLÉE  ·  TRANSPARENCE  ·  ';
+    const ranges=[[0,12],[17,32],[37,52],[57,69]]; const idx=t<35?0:t<41.5?1:t<48?2:3;
+    // rotate so that the active word sits at the top-left of the ring
+    const target=[-0.25,-1.85,-3.45,-4.95][idx]; const prev=[-0.25,-0.25,-1.85,-3.45][idx]; const tw=[28.2,35,41.5,48][idx];
+    const rot=lerp(prev,target,eio(P(t,tw,tw+1.2)))+0.03*Math.sin(t*0.6);
+    orbitText(pcx,pcy,472,words+words,rot*1.16,{a:0.45*o,font:'700 19px "JetBrains Mono"',track:5,hi:ranges[idx]});
+  }
+  // --- SETUP 55..70 : segmented progress ring
+  if(t>=55.2&&t<70.6){ const o=P(t,55.2,56.0)*(1-P(t,70.0,70.6));
+    X.globalAlpha=o; segRing(pcx,pcy,500,5,(t-55.5)/2.8,t); X.globalAlpha=1;
+    dashRing(pcx,pcy,560,t,{a:0.25*o,dash:[2,8],speed:30}); dashRing(pcx,pcy,620,t,{a:0.12*o,dash:[60,30],speed:-14});
+    halftone(t,{a:0.06*o,fx:pcx,fy:pcy,lens:380,amp:4});
+    const sec=Math.min(114,Math.floor(P(t,56,69.6)*114)); orbitText(pcx,pcy,455,`CONFIGURATION · ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')} · CONFIGURATION · ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')} · `,t*0.12,{a:0.4*o,font:'600 14px "JetBrains Mono"',track:4});
+  }
+  // --- PROTECTION 70..88 : radar + cascade ripples
+  if(t>=70&&t<88.4){ const o=P(t,70.0,70.8)*(1-P(t,87.8,88.4));
+    for(let r=180;r<1300;r+=120){ X.lineWidth=1.2; X.strokeStyle=`rgba(${INK},${0.08*o})`; X.beginPath(); X.arc(pcx,pcy,r,0,6.2832); X.stroke(); }
+    if(t<78.6) radar(pcx,pcy,1100,t*1.6,0.16*o*(1-P(t,78,78.6)));
+    // blips revealed by the sweep
+    if(t<78.6) [[-420,-260],[380,300],[-300,330],[460,-220],[-560,40]].forEach(([dx,dy],i)=>{ const ang=Math.atan2(dy,dx); let d=((t*1.6-ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI); const a=Math.exp(-d*1.6)*o*(1-P(t,78,78.6)); X.fillStyle=`rgba(${RED},${a})`; X.beginPath(); X.arc(pcx+dx,pcy+dy,7,0,6.2832); X.fill(); X.strokeStyle=`rgba(${RED},${a*0.6})`; X.lineWidth=1.5; X.beginPath(); X.arc(pcx+dx,pcy+dy,7+d*14,0,6.2832); X.stroke(); });
+    if(t>=78.6){ const o2=P(t,78.6,79.4)*o; halftone(t,{a:0.06*o2,fx:pcx,fy:600,lens:300,amp:4}); [80.0,80.7,81.6].forEach(ts=>{ for(let k=0;k<3;k++){ const age=t-ts-k*0.18; if(age<0||age>1.6) continue; X.lineWidth=2; X.strokeStyle=`rgba(${RED},${0.5*(1-age/1.6)*o2})`; X.beginPath(); X.arc(pcx,600,160+age*420,0,6.2832); X.stroke(); } }); }
+  }
+  // --- VEILLEUR 88..105 : sound rings that react to the waveform
+  if(t>=88&&t<105.4){ const o=P(t,88,88.8)*(1-P(t,104.8,105.4));
+    const spike=(t>90.6&&t<91.4?Math.exp(-Math.pow((t-91.0)/0.15,2)):0)+(t>95.4&&t<97?Math.exp(-Math.pow((t-95.7)/0.15,2))+Math.exp(-Math.pow((t-96.3)/0.15,2)):0);
+    const talk=(t>100.2&&t<102.6)?0.6:0;
+    for(let i=0;i<14;i++){ const base=240+i*58; let pts=[]; X.beginPath();
+      for(let a=0;a<=96;a++){ const th=a/96*Math.PI*2; const amp=(6+talk*22)*Math.sin(th*6+t*2+i*0.7)*Math.sin(th*3-t*1.3)+spike*40*Math.exp(-i*0.15)*Math.sin(th*9+i); const r=base+amp; const x=pcx+r*Math.cos(th), y=pcy+r*Math.sin(th); a?X.lineTo(x,y):X.moveTo(x,y);} X.closePath();
+      X.lineWidth=1.3; X.strokeStyle=spike>0.2?`rgba(${RED},${(0.35-i*0.02)*o})`:`rgba(${INK},${(0.16-i*0.009)*o})`; X.stroke(); }
+    halftone(t,{a:0.05*o,fx:600,fy:700,lens:300,amp:3});
+  }
+  // --- SOS hold: rings converge, faster and faster
+  if(t>=104.6&&t<108.4){ const o=P(t,104.6,105.4)*(1-P(t,107.9,108.4)); const sp=40+260*P(t,106.0,107.5); ringsOut(pcx,pcy-40,t*(1+2*P(t,106,107.5)),{a:0.4*o,gap:70,speed:sp,max:1300,inward:true,w:2});
+    if(t>=106&&t<107.6) spiral(pcx,pcy-40,t,{n:600,scale:22,a:0.25*P(t,106,106.6),rot:t*(0.5+3*P(t,106,107.5))}); }
+  // --- COUNTDOWN on red
+  if(t>=108.3&&t<115.3){ const o=P(t,108.3,108.8)*(1-P(t,114.8,115.3));
+    halftone(t,{col:WHITE,a:0.16*o,fx:960,fy:500,lens:400,amp:6,wave:2});
+    for(let k=0;k<6;k++){ const b=108.6+k; const age=t-b; if(age<0||age>2) continue; X.lineWidth=3*(1-age/2); X.strokeStyle=`rgba(${WHITE},${0.6*(1-age/2)*o})`; X.beginPath(); X.arc(960,500,240+age*500,0,6.2832); X.stroke(); }
+    dashRing(960,500,290,t,{col:WHITE,a:0.4*o,dash:[2,10],speed:40}); dashRing(960,500,330,t,{col:WHITE,a:0.2*o,dash:[30,18],speed:-20});
+  }
+  // --- AFTER: calm ripples 115..122
+  if(t>=115&&t<122.6){ const o=P(t,115,116)*(1-P(t,121.8,122.6)); ringsOut(pcx,pcy,t,{a:0.14*o,gap:100,speed:18,max:1300}); dashRing(pcx,pcy,505,t,{a:0.2*o,dash:[2,10],speed:10}); halftone(t,{a:0.05*o,fx:pcx,fy:pcy,lens:380,amp:4}); }
+  // --- MIA 122.4..125.4 : spiral bloom
+  if(t>=122.2&&t<125.6){ const o=P(t,122.2,123.0)*(1-P(t,124.9,125.6)); spiral(960,540,t,{n:900,scale:24,a:0.22*o,rot:t*0.25}); ringsOut(960,540,t,{a:0.16*o,gap:90,speed:30,max:1300}); }
+  // --- CHAIN 125..136 : halftone follows a red dot through the blocks, then collapses
+  if(t>=125&&t<136){ const o=P(t,125,125.8);
+    const dx=kf(t,[[126.4,300],[129.2,1620],[130.6,1620]]), dyy=615; const col=eio(P(t,132.8,135.2));
+    halftone(t,{a:0.11*o,fx:col>0?960:dx,fy:col>0?540:dyy,lens:200,amp:8,wave:1.2,collapse:col});
+    if(t<132.9){ X.fillStyle=`rgba(${RED},${o})`; X.beginPath(); X.arc(dx,dyy-115,7,0,6.2832); X.fill(); }
+  }
+  // --- FINALE 135..150 : tunnel + orbit around logo
+  if(t>=135.2){ const lx=kf(t,[[137.4,960],[138.4,600]]), ly=kf(t,[[137.4,540],[138.4,380]]); const o=P(t,135.4,136.4);
+    ringsOut(lx,ly,t,{a:0.22*o,gap:64,speed:26,max:1700,w:1.4});
+    halftone(t,{a:0.06*o,fx:lx,fy:ly,lens:300,amp:5});
+    dashRing(lx,ly,150,t,{a:0.3*o,dash:[2,8],speed:14}); dashRing(lx,ly,185,t,{a:0.16*o,dash:[26,14],speed:-9});
+    orbitText(lx,ly,212,'CERCLE ROUGE · VEILLE · CONFIANCE · PREUVES · CERCLE ROUGE · VEILLE · CONFIANCE · PREUVES · ',t*0.16,{a:0.45*o*P(t,137.6,138.6),font:'600 13px "JetBrains Mono"',track:4});
+  }
+}
+
 /* ---------- MAIN SEEK ---------- */
 function vis(t,a,b){return t>=a&&t<b;}
 function seek(t){
   const stage=$('stage');
   // ---- background
-  let bg='#07070A';
-  if(t>=27&&t<105) bg='#0B0D12';
-  if(t>=105&&t<125) bg='#12070A';
-  stage.style.background=bg;
+  stage.style.background='#F5F4F0';
+  const onRed=(t>=15&&t<26.6)||(t>=108.3&&t<115.2);
+  $('actlbl').style.color=onRed?'rgba(255,255,255,.8)':'rgba(14,14,16,.55)'; $('brandlbl').style.color=onRed?'rgba(255,255,255,.6)':'rgba(14,14,16,.45)';
+  fx(t);
   // glow
   const glow=$('glow'); let gc='227,38,46', go=0, gx=1300, gy=540;
-  if(t>=27&&t<70){go=0.22*P(t,27,29);} if(t>=70&&t<88){gc='34,197,94';go=0.18;} if(t>=88&&t<105){go=0.2;} if(t>=105&&t<125){go=0.32;}
+  if(t>=27&&t<70){go=0.10*P(t,27,29);} if(t>=70&&t<88){gc='34,197,94';go=0.08;} if(t>=88&&t<105){go=0.09;} if(t>=105&&t<123){go=0.14;}
   gx=kf(t,[[69,1300],[70,1300],[78,1300],[79.5,985],[87.5,985],[88.5,1300]]);
   glow.style.background=`radial-gradient(circle, rgba(${gc},1) 0%, rgba(${gc},0) 60%)`; tf(glow,gx-700,gy-700,1,go*(1-P(t,124,125.5)));
 
@@ -440,42 +564,43 @@ function seek(t){
     // ripples
     [['lgRip1',0],['lgRip2',0.62]].forEach(([id,off])=>{const ph=((t+off)%1.25)/1.25; const e=$(id); const on=(t<9&&t>0.6)||(t>138.5&&t<150); e.setAttribute('r',10+ph*(t<9?60:44)); e.setAttribute('opacity',on?(1-ph)*0.6:0);});
     // wordmark
-    const wm=$('wordmark'); wm.style.opacity=1;
+    const wm=$('wordmark'); wm.style.opacity=t<15.2?1-P(t,13.5,13.9):1;
     mask($('wm1'),t,wmIn,1e9); mask($('wm2'),t,wmIn+0.12,1e9);
   }
 
   // ---- FLOOD
-  const fl=$('flood'); let fr=0, fx=960, fy=540, fc='#E3262E';
+  const fl=$('flood'); let fr=0, flx=960, fly=540, fc='#E3262E';
   if(t>=13.8&&t<27.2){
     // grows from logo dot (at 600,540) to full
-    fx=kf(t,[[13.8,600],[15,600],[26.0,600],[27.0,1300]]); fy=kf(t,[[13.8,540],[26.0,540],[27.0,540+ 340]]);
+    flx=kf(t,[[13.8,600],[15,600],[26.0,600],[27.0,1300]]); fly=kf(t,[[13.8,540],[26.0,540],[27.0,540+ 340]]);
     fr=kf(t,[[13.8,0],[14.0,12],[15.0,2400],[25.9,2400],[26.9,46]],eio);
   }
   if(t>=107.4&&t<115.8){
-    fx=960; fy=kf(t,[[107.4,540],[108.4,540]]); fx=kf(t,[[107.4,1300],[108.3,960]]); fy=kf(t,[[107.4,520],[108.3,500]]);
+    flx=960; fly=kf(t,[[107.4,540],[108.4,540]]); flx=kf(t,[[107.4,1300],[108.3,960]]); fly=kf(t,[[107.4,520],[108.3,500]]);
     fr=kf(t,[[107.4,40],[108.3,2400],[115.0,2400],[115.7,0]]);
   }
-  if(t>=134.4&&t<135.4){ fx=960; fy=540; fr=kf(t,[[134.4,0],[135.3,12]]); }
-  fl.style.display=fr>0?'block':'none'; tf(fl,fx-50,fy-50,fr/50,1); fl.style.background=fc;
+  if(t>=134.4&&t<135.4){ flx=960; fly=540; fr=kf(t,[[134.4,0],[135.3,12]]); }
+  fl.style.display=fr>0?'block':'none'; tf(fl,flx-50,fly-50,fr/50,1); fl.style.background=fc;
 
   // ---- C constat
   show($('sC'),vis(t,15.2,26.4));
   if(vis(t,15.2,26.4)){
     mask($('cK'),t,15.4,25.9); mask($('cL1'),t,15.6,21.0); mask($('cL2'),t,16.4,21.1); mask($('cL3'),t,17.2,21.2);
-    $('cS1').style.transform=`scaleX(${eo(P(t,18.8,19.3))})`; $('cS2').style.transform=`scaleX(${eo(P(t,19.4,19.9))})`;
+    $('cS1').style.transform=`scaleX(${eo(P(t,18.8,19.3))*(1-P(t,21.0,21.3))})`; $('cS2').style.transform=`scaleX(${eo(P(t,19.4,19.9))*(1-P(t,21.1,21.4))})`;
     $('cP').style.top='300px'; mask($('cP'),t,21.6,25.9);
     ['cW3a','cW3b','cW3c'].forEach((id,i)=>{$(id).style.top='400px'; mask($(id),t,22.6+i*0.75,25.9);});
   }
 
   // ---- PHONE
-  const ph=$('phone'); const phOn=vis(t,26.4,125.6);
+  const ph=$('phone'); const phOn=vis(t,26.4,123.1);
   ph.style.display=phOn?'block':'none';
   if(phOn){
     const pScale=kf(t,[[26.4,0.35],[27.3,0.92],[55.0,0.92],[55.6,0.92],[78.0,0.92],[79.5,0.74],[87.3,0.74],[88.5,0.92],[124.6,0.92],[125.6,0.92]],eo);
     const px=kf(t,[[26.4,1300],[78.0,1300],[79.5,985],[87.3,985],[88.5,1300]]);
-    const py=kf(t,[[26.4,540+340],[27.2,540],[124.6,540],[125.6,1500]],eio);
+    const py=kf(t,[[26.4,540+340],[27.2,540],[122.0,540],[123.0,1500]],eio)+6*Math.sin(t*1.1);
     const pIn=spring(t-26.4,1.1,0.75);
-    tf(ph,px-209,py-436,pScale*(0.4+0.6*pIn)/(0.92)*0.92,clamp((t-26.4)*4)*(t>=107.4&&t<115.2?0:1));
+    { const sc=pScale*(0.4+0.6*pIn); const ry=5*Math.sin(t*0.55)+(1-pIn)*25, rx=2.2*Math.sin(t*0.41);
+      ph.style.transform=`translate(${px-209}px,${py-436}px) perspective(1800px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${sc})`; ph.style.opacity=clamp((t-26.4)*4)*(t>=107.4&&t<115.2?0:1); }
     // screens
     SCHED.forEach(([id,a,b],i)=>{const el=$('sc_'+id); const on=t>=a-0.01&&t<b+0.6; el.style.display=on?'block':'none'; if(!on) return;
       let x=0, dim=0; if(i>0&&t<a+0.7){x=(1-spring(t-a,1.6,0.9))*390;} if(t>=b){x=-120*eo((t-b)/0.55); dim=P(t,b,b+0.5);} if(i===0) x=0;
@@ -491,7 +616,7 @@ function seek(t){
       el.querySelectorAll('.mi').forEach((mi,j)=>mask(mi,t,h[0]+j*0.12,h[1]+j*0.04));});
     // steps list
     const son=vis(t,55.7,70.2); stepList.style.display=son?'block':'none';
-    if(son){ [...stepList.children].forEach((r,i)=>{const tin=56.0+i*0.15; const done=55.5+(i+1)*2.8-0.3; tf(r,0,(1-spring(t-tin,1.3,0.85))*30,1,P(t,tin,tin+0.3)*(1-P(t,69.6,70.1))); const c=r.querySelector('.sc'); const act=t>=55.5+i*2.8&&t<done; const ok=t>=done; c.style.background=ok?'#E3262E':'transparent'; c.style.borderColor=ok?'#E3262E':(act?'#fff':'#3A3E4C'); c.textContent=ok?'✓':(i+1); r.querySelector('.st').style.color=ok?'#fff':(act?'#fff':'rgba(255,255,255,.4)');}); }
+    if(son){ [...stepList.children].forEach((r,i)=>{const tin=56.0+i*0.15; const done=55.5+(i+1)*2.8-0.3; tf(r,0,(1-spring(t-tin,1.3,0.85))*30,1,P(t,tin,tin+0.3)*(1-P(t,69.6,70.1))); const c=r.querySelector('.sc'); const act=t>=55.5+i*2.8&&t<done; const ok=t>=done; c.style.background=ok?'#E3262E':'transparent'; c.style.borderColor=ok?'#E3262E':(act?'#0E0E10':'#CFCBC3'); c.style.color=ok?'#fff':'#0E0E10'; c.textContent=ok?'✓':(i+1); r.querySelector('.st').style.color=ok?'#0E0E10':(act?'#0E0E10':'rgba(14,14,16,.35)');}); }
     const con=vis(t,56,70.2); clock.style.display=con?'block':'none';
     if(con){ const sec=Math.min(114,Math.floor(P(t,56,69.6)*114)); clock.textContent=`TEMPS DE CONFIGURATION  ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; clock.style.opacity=1-P(t,69.6,70.1);}
   }
@@ -508,7 +633,7 @@ function seek(t){
       const L=pa.getTotalLength(); const pt=pa.getPointAtLength(L*pr); d.setAttribute('cx',pt.x); d.setAttribute('cy',pt.y); d.setAttribute('opacity',(pr>0&&pr<1?1:0)*out);
       tf(n,(1-spring(t-(79.2+k*0.15),1.2,0.8))*60,0,1,P(t,79.2+k*0.15,79.6+k*0.15)*out);
       const bt=ts+(k===3?2.2:1.0); tf(b,0,0,0.8+0.2*spring(t-bt,1.6,0.6),P(t,bt,bt+0.15));
-      n.style.borderColor=t>=bt?(k===3?'#F59E0B':'#22C55E'):'#2A2D38';
+      n.style.borderColor=t>=bt?(k===3?'#F59E0B':'#22C55E'):'#E6E3DD';
     });
     // dashed SMS line reveal via mask: emulate with dashoffset on solid copy
     const pr3=eio(P(t,81.6,83.8)); const a3=$('nA3'); const L3=1; a3.style.strokeDasharray=`${pr3} 1`; a3.style.opacity=out*(pr3>0?1:0); a3.setAttribute('stroke-dasharray','');
@@ -561,6 +686,9 @@ function seek(t){
     cursorDo(t,STAPS,SCMOVE,SCVIS,$('scursor'),$('sripple'));
   } else { $('scursor').style.opacity=0; $('sripple').style.opacity=0; }
 
+  // ---- MIA
+  const mon=vis(t,122.4,125.4); show($('sMia'),mon);
+  if(mon){ mask($('miaT'),t,122.6,124.8); $('miaS').style.opacity=P(t,123.3,123.7)*(1-P(t,124.7,125.1)); }
   // ---- FINALE
   const jon=t>=138.4; show($('sJ'),jon);
   if(jon){ mask($('jTag').querySelector('.mi'),t,139.0); [...$('jPil').children].forEach((c,i)=>tf(c,0,(1-spring(t-(140.4+i*0.25),1.2,0.8))*50,1,P(t,140.4+i*0.25,140.8+i*0.25))); $('jFoot').style.opacity=P(t,142.4,143.2); }
@@ -615,6 +743,7 @@ function screensUpdate(t){
   const sr=$('stR'); const smr=eio(P(t,115.5,124)); sr.style.strokeDasharray='1 1'; sr.style.strokeDashoffset=0; const sL=sr.getTotalLength(); const spt=sr.getPointAtLength(sL*(1-smr*0.7)); $('stD').setAttribute('cx',spt.x); $('stD').setAttribute('cy',spt.y);
   [...$('stRc').children].forEach((r,i)=>{r.style.opacity=P(t,115.0+i*0.5,115.2+i*0.5);});
 }
+document.querySelectorAll('.disp .mi, #wordmark .mi').forEach(mi=>{ splitChars(mi); mi._ch=[...mi.querySelectorAll('.ch')]; });
 window.seek=seek; window.DUR=DUR;
 const qs=new URLSearchParams(location.search);
 if(qs.has('t')) seek(parseFloat(qs.get('t')));

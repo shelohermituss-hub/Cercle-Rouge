@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Toute permission ajoutée ici doit figurer dans docs/conformite/android-permissions-play.md (R-PLAY-01). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Tuiles de la carte d'accueil (OpenFreeMap, ADR-0018). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Point de position sur la carte, protection active et application au premier plan seulement (P4). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- SMS d'alerte envoyé par le téléphone (S2.07). Permission restreinte par Play (ADR-0005) : repli SMS pré-rempli si absente. -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Recherche d'un proche dans le répertoire, à la demande ; rien n'est copié ni envoyé (R-CE-02). -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <!-- Service de premier plan de la protection (S2.04) ; type « special use » jusqu'aux moteurs micro et position (S4, S5). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Suivi de position du trajet en arrière-plan (S4.02) ; jamais d'ACCESS_BACKGROUND_LOCATION (ADR-0006). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Après un redémarrage : restaurer l'état et inviter à réarmer (R-SM-08). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".CercleRougeApp"
+        android:allowBackup="false"
+        android:localeConfig="@xml/locales_config"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CercleRouge"
+        tools:targetApi="37">
+
+        <service
+            android:name=".protection.ProtectionService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse|location|microphone">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Protection de sécurité personnelle : maintient l'application active pour envoyer l'alerte et gérer les minuteries de vérification" />
+        </service>
+        <receiver
+            android:name=".protection.TimerReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".alert.SmsStatusReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".evidence.PurgeReceiver"
+            android:exported="false" />
+        <!-- SOS en un geste (S2.13) : tuile de réglages rapides et widget ouvrent le compte à rebours de 5 s. -->
+        <service
+            android:name=".sos.SosTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_notification"
+            android:label="@string/sos"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".sos.ArmTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_notification"
+            android:label="@string/widget_arm_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".sos.SosWidget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/sos_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".protection.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+            <!-- WorkManager initialisé à la demande par CercleRougeApp (Configuration.Provider). -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

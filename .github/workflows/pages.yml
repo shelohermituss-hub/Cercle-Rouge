@@ -6,7 +6,7 @@
 name: pages
 on:
   push:
-    branches: [main, ccr-f0a8f6e6-r8j47p]
+    branches: [main]
     paths: [web/track/**, web/site/**, .github/workflows/pages.yml]
   # Nouvelle release APK (créée par « Publication APK ») : on régénère les liens de téléchargement.
   workflow_run:
@@ -23,11 +23,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Taille de la page de suivi (< 200 Ko hors tuiles de carte)
@@ -60,5 +57,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+  # Job séparé (modèle officiel) : l'artefact est enregistré avant que deploy-pages le cherche.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

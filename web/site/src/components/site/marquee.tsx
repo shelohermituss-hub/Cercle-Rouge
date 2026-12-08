@@ -14,11 +14,11 @@ const items = [
 // Bandeau défilant continu (linéaire) ; figé si « réduire les animations ».
 export function Marquee() {
   return (
-    <div className="dark border-y border-border bg-background py-5 text-foreground">
+    <div className="border-y bg-black/40 py-4">
       <div className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <ul className="flex w-max shrink-0 gap-10 pr-10 motion-safe:animate-marquee">
           {[...items, ...items].map(({ icon: Icon, text }, i) => (
-            <li key={i} aria-hidden={i >= items.length} className="flex items-center gap-2.5 text-sm whitespace-nowrap text-muted-foreground">
+            <li key={i} aria-hidden={i >= items.length} className="flex items-center gap-2.5 font-mono text-xs tracking-wide whitespace-nowrap text-muted-foreground uppercase">
               <Icon className="size-4 text-primary" aria-hidden="true" />
               {text}
             </li>

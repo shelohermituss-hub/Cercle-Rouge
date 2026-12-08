@@ -1,46 +1,137 @@
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  DownloadIcon,
-  ExternalLinkIcon,
-  ShieldAlertIcon,
-  SmartphoneIcon,
-  XIcon,
-} from "lucide-react"
+import { ArrowUpRightIcon, CheckIcon, MinusIcon, PlusIcon, XIcon } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
+import { Accordion as AccordionPrimitive } from "radix-ui"
 
 import logo from "@/assets/logo.png"
-import { Bento } from "@/components/site/bento"
-import { DownloadButton } from "@/components/site/download-button"
-import { Escalation } from "@/components/site/escalation"
-import { Gallery } from "@/components/site/gallery"
-import { Header } from "@/components/site/header"
-import { Hero } from "@/components/site/hero"
-import { Marquee } from "@/components/site/marquee"
-import { Radar } from "@/components/site/radar"
-import { Scramble } from "@/components/site/scramble"
-import { Reveal } from "@/components/site/reveal"
-import { SectionLabel, onSpot } from "@/components/site/section-label"
 import { Boot } from "@/components/site/boot"
-import { SosDemo } from "@/components/site/sos-demo"
-import { Stats } from "@/components/site/stats"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
+import { ConsoleLog, PillNav, PlusButton, TabStrip, apkUrl } from "@/components/site/chrome"
+import { Dither } from "@/components/site/dither"
+import { Impact } from "@/components/site/impact"
+import { Solution } from "@/components/site/solution"
+import { Statement } from "@/components/site/statements"
+import { Steps } from "@/components/site/steps"
 import { formatDate, formatSize, latest, releases, releasesUrl, repoUrl } from "@/lib/releases"
 
+const ease = [0.23, 1, 0.32, 1] as const
 const latestApk = latest?.apks[0]
 
+function Hero() {
+  const reduce = useReducedMotion()
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14, filter: "blur(6px)" },
+          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+          transition: { duration: 0.8, delay, ease },
+        }
+  return (
+    <section id="accueil" className="relative flex min-h-svh flex-col overflow-hidden pt-7">
+      <Dither className="absolute inset-0 size-full" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent" />
+      <div className="relative grid gap-8 px-5 pt-8 sm:px-8 md:grid-cols-[1.4fr_1fr] md:pt-10">
+        <motion.h1
+          {...fade(0.1)}
+          className="text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[0.98] font-light tracking-[-0.045em] text-primary"
+        >
+          Si tu es en danger,
+          <br />
+          tes proches le savent.
+        </motion.h1>
+        <motion.div {...fade(0.3)} className="flex max-w-sm flex-col items-start gap-5 md:justify-self-end">
+          <p className="text-sm leading-snug text-foreground/90">
+            Cercle Rouge est une application Android de sécurité personnelle. Pendant un trajet, une sortie ou une
+            urgence, elle écoute localement les signaux de détresse, te demande si tout va bien, puis alerte ton
+            cercle de proches avec ta position.
+          </p>
+          <PlusButton href={apkUrl}>{latestApk ? "Télécharger l'APK" : "Voir les versions"}</PlusButton>
+        </motion.div>
+      </div>
+      <motion.ul
+        {...fade(0.5)}
+        className="relative mt-auto flex flex-wrap gap-x-6 gap-y-1 px-5 pb-24 font-mono text-[10px] text-mint/80 sm:px-8"
+      >
+        <li>// android 10+</li>
+        <li>// écoute 100 % locale</li>
+        <li>// fr · kreyòl · en</li>
+        <li>// gratuit, sans pub</li>
+      </motion.ul>
+    </section>
+  )
+}
 
+function Intro() {
+  return (
+    <section className="flex min-h-[80svh] flex-col items-center justify-center gap-6 px-6 py-24 text-center">
+      <motion.p
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-25%" }}
+        transition={{ duration: 0.8, ease }}
+        className="max-w-3xl text-[clamp(1.9rem,4.2vw,3.2rem)] leading-[1.02] font-light tracking-[-0.045em] text-primary"
+      >
+        Cercle Rouge veille sur toi quand tu rentres seul·e, la nuit comme le jour.
+      </motion.p>
+      <p className="max-w-sm text-sm leading-snug text-muted-foreground">
+        Le téléphone fait le guet. Tes proches sont prévenus au bon moment. Et toi, tu gardes la main sur tout ce qui
+        est partagé.
+      </p>
+    </section>
+  )
+}
 
+const features = [
+  ["Trajet protégé", "Indique ta destination : si tu n'arrives pas à l'heure, tes proches sont prévenus."],
+  ["Phrase secrète", "Un mot choisi par toi déclenche l'alerte sans toucher l'écran."],
+  ["Preuves chiffrées", "Son et position chiffrés sur l'appareil (Keystore + Tink), effacés après 24 h par défaut."],
+  ["Même sans internet", "Les alertes attendent dans une file persistante et partent aussi par SMS."],
+  ["Ton cercle", "Jusqu'à 5 proches. Ils suivent l'alerte depuis un lien, sans installer l'application."],
+  ["Trois langues", "Français, kreyòl ayisyen et anglais. Pensée d'abord pour Haïti."],
+] as const
+
+function Features() {
+  return (
+    <section className="flex flex-col items-center gap-14 px-4 py-28 sm:px-8">
+      <div className="flex flex-col items-center gap-5 text-center">
+        <span className="font-mono text-[10px] tracking-widest text-foreground/70 uppercase">L'application</span>
+        <h2 className="max-w-2xl text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-primary uppercase">
+          Tout ce qu'il faut pour sortir l'esprit tranquille
+        </h2>
+        <p className="max-w-md text-sm text-muted-foreground">
+          Des fonctions pensées pour les vraies situations : la rue, le tap-tap, la sortie qui se termine tard.
+        </p>
+      </div>
+      <ul className="grid w-full max-w-5xl gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {features.map(([t, d], i) => (
+          <motion.li
+            key={t}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease }}
+            className="group relative flex min-h-56 flex-col justify-end gap-2 rounded-xl bg-panel p-5 transition-colors duration-300 hover:bg-accent"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute top-4 right-4 grid size-8 place-items-center rounded-md border border-foreground/25 text-foreground/70 transition-transform duration-300 ease-out-strong group-hover:-rotate-45 group-hover:border-primary group-hover:text-primary"
+            >
+              <ArrowUpRightIcon className="size-4 rotate-45" />
+            </span>
+            <span className="absolute top-4 left-5 font-mono text-[10px] text-dim">0{i + 1}</span>
+            <h3 className="text-xl tracking-[-0.03em] text-foreground">{t}</h3>
+            <p className="text-sm leading-snug text-muted-foreground">{d}</p>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 const promises = [
   "Le micro ne s'ouvre que si tu as activé la protection, avec un indicateur toujours visible.",
   "Aucun audio brut ne quitte ton téléphone en fonctionnement normal.",
   "Ta position n'est partagée que pendant un trajet protégé ou une alerte, via des liens qui expirent en 2 à 6 h.",
-  "Les preuves sont chiffrées sur l'appareil et conservées 24 h par défaut, ou la durée que tu choisis.",
+  "Les preuves sont chiffrées sur l'appareil et conservées 24 h par défaut, ou la durée que tu choisis (30 jours au plus).",
 ]
 
 const never = [
@@ -50,88 +141,40 @@ const never = [
   "Entraîner un modèle sur tes données sans ton accord explicite et séparé.",
 ]
 
-const faq = [
-  {
-    q: "Sur quels téléphones fonctionne Cercle Rouge ?",
-    a: "Sur Android 10 ou plus récent. Une version iPhone est prévue dans une deuxième phase.",
-  },
-  {
-    q: "Comment installer l'APK ?",
-    a: "Télécharge le fichier sur ton téléphone, ouvre-le, puis autorise l'installation depuis cette source quand Android le demande. Play Protect peut afficher un avertissement : c'est normal pour une version de test qui ne vient pas du Play Store.",
-  },
-  {
-    q: "Mes proches doivent-ils installer l'application ?",
-    a: "Non. Ils reçoivent un SMS avec un lien personnel qui ouvre une page de suivi dans leur navigateur. Le lien expire tout seul.",
-  },
-  {
-    q: "L'application appelle-t-elle la police automatiquement ?",
-    a: "Non. L'IA ne décide jamais seule d'appeler les secours. Cercle Rouge prévient tes proches et t'ouvre le composeur avec le numéro d'urgence.",
-  },
-  {
-    q: "À partir de quel âge peut-on l'utiliser ?",
-    a: "Dès 12 ans. Entre 12 et 15 ans, un adulte référent (parent ou adulte de confiance) confirme l'inscription dans l'application et devient un de tes proches.",
-  },
-  {
-    q: "Est-ce que Cercle Rouge remplace les secours ?",
-    a: "Non. C'est une aide pour que tes proches sachent vite quand quelque chose ne va pas. En cas de danger immédiat, appelle les secours.",
-  },
-]
-
 function Privacy() {
   return (
-    <section id="vie-privee" className="border-t py-24 sm:py-32">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 sm:px-6">
-        <SectionLabel
-          index="05"
-          label="vie privée"
-          title="Ton téléphone n'est pas un mouchard"
-          text="La sécurité ne doit pas coûter ta vie privée. Ces règles sont écrites dans la conception de l'application."
-        />
-        <Reveal className="grid gap-6 lg:grid-cols-2">
-          <Card onPointerMove={onSpot} className="spotlight bg-card/60">
-            <CardHeader>
-              <span className="font-mono text-xs text-signal">assert(garanties)</span>
-              <CardTitle className="text-lg">Ce que Cercle Rouge garantit</CardTitle>
-              <CardDescription>Données minimales, chiffrement, et toujours ton consentement.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="flex flex-col gap-4">
-                {promises.map((p) => (
-                  <li key={p} className="flex gap-3 text-sm leading-relaxed">
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden="true" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-          <Card onPointerMove={onSpot} className="spotlight bg-card/60">
-            <CardHeader>
-              <span className="font-mono text-xs text-primary">deny(interdits)</span>
-              <CardTitle className="text-lg">Ce qu'il ne fera jamais</CardTitle>
-              <CardDescription>Des interdits, pas des options.</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="flex flex-col gap-4">
-                {never.map((p) => (
-                  <li key={p} className="flex gap-3 text-sm leading-relaxed">
-                    <XIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-            <CardFooter>
-              <Button variant="link" className="px-0" asChild>
-                <a href="./confidentialite.html">
-                  Lire la politique de confidentialité
-                  <ArrowRightIcon data-icon="inline-end" />
-                </a>
-              </Button>
-            </CardFooter>
-          </Card>
-        </Reveal>
+    <section id="vie-privee" className="flex flex-col items-center gap-14 px-4 py-28 sm:px-8">
+      <h2 className="max-w-3xl text-center text-[clamp(2rem,4.6vw,3.4rem)] leading-[1] font-light tracking-[-0.045em] text-primary">
+        Ton téléphone n'est pas un mouchard.
+        <br />
+        <span className="text-foreground">Des règles, pas des options.</span>
+      </h2>
+      <div className="grid w-full max-w-5xl gap-3 md:grid-cols-2">
+        {(
+          [
+            ["assert(garanties)", "Ce que Cercle Rouge garantit", promises, CheckIcon, "text-primary"],
+            ["deny(interdits)", "Ce qu'il ne fera jamais", never, XIcon, "text-danger"],
+          ] as const
+        ).map(([tag, title, list, Icon, color]) => (
+          <div key={tag} className="flex flex-col gap-6 rounded-xl bg-panel p-6">
+            <div className="flex flex-col gap-1">
+              <span className={`font-mono text-[10px] ${color}`}>{tag}</span>
+              <h3 className="text-xl tracking-[-0.03em]">{title}</h3>
+            </div>
+            <ul className="flex flex-col gap-4">
+              {list.map((p) => (
+                <li key={p} className="flex gap-3 text-sm leading-snug text-foreground/85">
+                  <Icon className={`mt-0.5 size-4 shrink-0 ${color}`} aria-hidden="true" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
+      <PlusButton href="./confidentialite.html" icon="arrow">
+        Lire la politique de confidentialité
+      </PlusButton>
     </section>
   )
 }
@@ -139,184 +182,217 @@ function Privacy() {
 function Download() {
   const older = releases.slice(1)
   return (
-    <section id="telecharger" className="border-t py-24 sm:py-32">
-      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 sm:px-6">
-        <SectionLabel
-          index="06"
-          label="installation"
-          title="Installe Cercle Rouge"
-          text="Téléchargement direct de l'APK depuis les versions publiées sur GitHub."
-        />
+    <section id="telecharger" className="flex flex-col items-center gap-12 px-4 py-28 sm:px-8">
+      <div className="flex flex-col items-center gap-5 text-center">
+        <span className="font-mono text-[10px] tracking-widest text-foreground/70 uppercase">Installation</span>
+        <h2 className="text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-primary uppercase">
+          Installe Cercle Rouge
+        </h2>
+        <p className="max-w-md text-sm text-muted-foreground">
+          Téléchargement direct de l'APK depuis les versions publiées sur GitHub.
+        </p>
+      </div>
 
+      <div className="w-full max-w-3xl overflow-hidden rounded-xl border bg-panel-2">
         {latest && latestApk ? (
-          <Card onPointerMove={onSpot} className="spotlight brackets overflow-hidden bg-card/60 pb-0">
-            <CardHeader>
-              <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="text-xl">Cercle Rouge {latest.tag}</CardTitle>
-                <Badge>Dernière version</Badge>
-                {latest.prerelease && <Badge variant="outline">Version de test</Badge>}
+          <>
+            <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-2">
+                <span className="font-mono text-[10px] text-dim">
+                  {latest.prerelease ? "build de test" : "stable"} · {formatDate(latest.publishedAt)}
+                </span>
+                <span className="glow font-pixel text-6xl leading-none text-primary">{latest.tag}</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {latestApk.name} · {formatSize(latestApk.size)} · Android 10+
+                </span>
               </div>
-              <CardDescription>
-                Publiée le {formatDate(latest.publishedAt)} · APK · {formatSize(latestApk.size)} · Android 10+
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-5">
-              <div aria-hidden="true" className="dark overflow-x-auto rounded-lg border border-white/10 bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-muted-foreground">
-                <span className="text-primary">$</span> curl -LO <span className="text-foreground">…/{latestApk.name}</span>
-                <br />
-                <span className="text-signal">✓</span> {formatSize(latestApk.size)} · android ≥ 10 · {latest.prerelease ? "build de test" : "stable"}
-              </div>
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <DownloadButton />
-              <Button size="lg" variant="ghost" asChild>
-                <a href={latest.url}>
+              <div className="flex flex-col gap-2">
+                <PlusButton href={latestApk.url}>Télécharger l'APK</PlusButton>
+                <PlusButton href={latest.url} icon="arrow">
                   Notes de version
-                  <ExternalLinkIcon data-icon="inline-end" />
-                </a>
-              </Button>
+                </PlusButton>
               </div>
-            </CardContent>
-            <div className="mt-2 border-t bg-muted/50 px-6 py-5">
-              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold">
-                <SmartphoneIcon className="size-4" aria-hidden="true" />
-                Installation en 3 étapes
-              </h3>
-              <ol className="grid gap-3 text-sm text-muted-foreground sm:grid-cols-3">
-                {[
-                  "Télécharge l'APK depuis ton téléphone Android.",
-                  "Ouvre le fichier et autorise l'installation depuis cette source.",
-                  "Lance Cercle Rouge et laisse-toi guider : proches, phrase secrète, durée de conservation.",
-                ].map((s, i) => (
-                  <li key={s} className="flex gap-2.5">
-                    <span className="grid size-5 shrink-0 place-items-center rounded font-mono text-[11px] font-semibold text-primary ring-1 ring-primary/40 tabular-nums">
-                      {i + 1}
-                    </span>
-                    {s}
-                  </li>
-                ))}
-              </ol>
             </div>
-          </Card>
-        ) : (
-          <Card>
-            <CardHeader>
-              <CardTitle>Aucune version publiée pour l'instant</CardTitle>
-              <CardDescription>Les prochaines versions apparaîtront sur GitHub.</CardDescription>
-            </CardHeader>
-            <CardFooter>
-              <Button variant="outline" asChild>
-                <a href={releasesUrl}>Voir les versions</a>
-              </Button>
-            </CardFooter>
-          </Card>
-        )}
-
-        <Alert>
-          <ShieldAlertIcon />
-          <AlertTitle>Version de test</AlertTitle>
-          <AlertDescription>
-            <p>
-              Cercle Rouge est en cours de développement et ne remplace pas les secours. En cas de danger immédiat,
-              appelle le 114 (police) ou le numéro d'urgence de ton pays.
-            </p>
-          </AlertDescription>
-        </Alert>
-
-        {older.length > 0 && (
-          <div className="flex flex-col gap-3">
-            <h3 className="text-sm font-semibold">Versions précédentes</h3>
-            <Card className="gap-0 py-0">
-              {older.map((r, i) => (
-                <div key={r.tag}>
-                  {i > 0 && <Separator />}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4">
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <span className="font-medium">{r.tag}</span>
-                      <span className="text-sm text-muted-foreground">
-                        {formatDate(r.publishedAt)} · {formatSize(r.apks[0].size)}
-                      </span>
-                    </div>
-                    <Button variant="outline" size="sm" asChild>
-                      <a href={r.apks[0].url} download aria-label={`Télécharger Cercle Rouge ${r.tag}`}>
-                        <DownloadIcon data-icon="inline-start" />
-                        APK
-                      </a>
-                    </Button>
-                  </div>
-                </div>
+            <ol className="grid border-t sm:grid-cols-3">
+              {[
+                "Télécharge l'APK depuis ton téléphone Android.",
+                "Ouvre le fichier et autorise l'installation depuis cette source.",
+                "Lance Cercle Rouge : proches, phrase secrète, durée de conservation.",
+              ].map((s, i) => (
+                <li key={s} className="flex flex-col gap-2 border-b p-5 text-sm leading-snug text-foreground/85 sm:border-r sm:border-b-0 sm:last:border-r-0">
+                  <span className="font-pixel text-3xl text-primary">0{i + 1}</span>
+                  {s}
+                </li>
               ))}
-            </Card>
-            <Button variant="link" className="self-start px-0" asChild>
-              <a href={releasesUrl}>
-                Toutes les versions sur GitHub
-                <ExternalLinkIcon data-icon="inline-end" />
-              </a>
-            </Button>
+            </ol>
+          </>
+        ) : (
+          <div className="flex flex-col items-start gap-4 p-6">
+            <p>Aucune version publiée pour l'instant. Les prochaines apparaîtront sur GitHub.</p>
+            <PlusButton href={releasesUrl} icon="arrow">
+              Voir les versions
+            </PlusButton>
           </div>
         )}
       </div>
+
+      <p role="note" className="max-w-3xl border-l-2 border-danger pl-4 text-sm leading-snug text-foreground/85">
+        <span className="font-mono text-[10px] text-danger">warning: version de test</span>
+        <br />
+        Cercle Rouge est en cours de développement et ne remplace pas les secours. En cas de danger immédiat, appelle
+        le 114 (police) ou le numéro d'urgence de ton pays.
+      </p>
+
+      {older.length > 0 && (
+        <div className="flex w-full max-w-3xl flex-col gap-3">
+          <h3 className="font-mono text-[10px] tracking-widest text-foreground/70 uppercase">Versions précédentes</h3>
+          <ul className="overflow-hidden rounded-xl border">
+            {older.map((r) => (
+              <li key={r.tag} className="flex items-center gap-4 border-b px-5 py-3 last:border-b-0">
+                <span className="font-mono text-sm">{r.tag}</span>
+                <span className="flex-1 font-mono text-[11px] text-muted-foreground">
+                  {formatDate(r.publishedAt)} · {formatSize(r.apks[0].size)}
+                </span>
+                <a
+                  href={r.apks[0].url}
+                  download
+                  aria-label={`Télécharger Cercle Rouge ${r.tag}`}
+                  className="rounded-md border border-primary/60 px-2.5 py-1 font-mono text-[11px] text-primary transition-colors duration-200 hover:bg-primary/10"
+                >
+                  .apk
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={releasesUrl} className="self-start font-mono text-xs text-primary hover:underline">
+            Toutes les versions sur GitHub ↗
+          </a>
+        </div>
+      )}
     </section>
   )
 }
+
+const faq = [
+  ["Sur quels téléphones fonctionne Cercle Rouge ?", "Sur Android 10 ou plus récent. Une version iPhone est prévue dans une deuxième phase."],
+  [
+    "Comment installer l'APK ?",
+    "Télécharge le fichier sur ton téléphone, ouvre-le, puis autorise l'installation depuis cette source quand Android le demande. Play Protect peut afficher un avertissement : c'est normal pour une version de test qui ne vient pas du Play Store.",
+  ],
+  [
+    "Mes proches doivent-ils installer l'application ?",
+    "Non. Ils reçoivent un SMS avec un lien personnel qui ouvre une page de suivi dans leur navigateur. Le lien expire tout seul.",
+  ],
+  [
+    "L'application appelle-t-elle la police automatiquement ?",
+    "Non. L'IA ne décide jamais seule d'appeler les secours. Cercle Rouge prévient tes proches et t'ouvre le composeur avec le numéro d'urgence.",
+  ],
+  [
+    "À partir de quel âge peut-on l'utiliser ?",
+    "Dès 12 ans. Entre 12 et 15 ans, un adulte référent (parent ou adulte de confiance) confirme l'inscription dans l'application et devient un de tes proches.",
+  ],
+  [
+    "Est-ce que Cercle Rouge remplace les secours ?",
+    "Non. C'est une aide pour que tes proches sachent vite quand quelque chose ne va pas. En cas de danger immédiat, appelle les secours.",
+  ],
+] as const
 
 function Faq() {
   return (
-    <section id="faq" className="border-t py-24 sm:py-32">
-      <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 sm:px-6">
-        <SectionLabel index="07" label="faq" title="Questions fréquentes" />
-        <Reveal>
-        <Card className="py-2">
-          <CardContent>
-            <Accordion type="single" collapsible>
-              {faq.map(({ q, a }) => (
-                <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="text-base">{q}</AccordionTrigger>
-                  <AccordionContent className="leading-relaxed text-muted-foreground">{a}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </CardContent>
-        </Card>
-        </Reveal>
-      </div>
+    <section id="faq" className="flex flex-col items-center gap-12 px-4 py-28 sm:px-8">
+      <h2 className="text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-primary uppercase">
+        Questions fréquentes
+      </h2>
+      <AccordionPrimitive.Root type="single" collapsible className="flex w-full max-w-3xl flex-col gap-2">
+        {faq.map(([q, a], i) => (
+          <AccordionPrimitive.Item key={q} value={q} className="overflow-hidden rounded-xl bg-panel">
+            <AccordionPrimitive.Header>
+              <AccordionPrimitive.Trigger className="group flex w-full items-center gap-4 px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <span className="font-mono text-[10px] text-dim">0{i + 1}</span>
+                <span className="flex-1 tracking-[-0.02em]">{q}</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-primary/10 text-primary">
+                  <PlusIcon className="size-3.5 group-data-[state=open]:hidden" aria-hidden="true" />
+                  <MinusIcon className="hidden size-3.5 group-data-[state=open]:block" aria-hidden="true" />
+                </span>
+              </AccordionPrimitive.Trigger>
+            </AccordionPrimitive.Header>
+            <AccordionPrimitive.Content className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
+              <p className="px-5 pb-5 pl-14 leading-relaxed text-muted-foreground">{a}</p>
+            </AccordionPrimitive.Content>
+          </AccordionPrimitive.Item>
+        ))}
+      </AccordionPrimitive.Root>
     </section>
   )
 }
 
+/** Barres verticales qui font glisser la page vers le vert final. */
+function Bars() {
+  return (
+    <div aria-hidden="true" className="relative flex h-[70svh] items-start justify-center overflow-hidden pt-24">
+      <div
+        className="absolute inset-0 [animation:bars_12s_linear_infinite] [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(90deg,#5eff88 0 38px,#2a9b5c 38px 64px,#98feb8 64px 120px,#1d6b43 120px 150px,#5eff88 150px 240px)",
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-primary" />
+      <p className="relative text-center font-pixel text-[clamp(2rem,7vw,5rem)] leading-none text-foreground/20">
+        CHAQUE SECONDE
+        <br />
+        COMPTE.
+      </p>
+    </div>
+  )
+}
+
+/** Appel final : fond vert, grille en perspective, pied de page. */
 function Cta() {
   return (
-    <section className="border-t py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="brackets relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-3xl border bg-brand-soft/60 px-6 py-20 text-center text-foreground sm:px-12">
-          <Radar className="absolute top-1/2 left-1/2 -z-10 size-[640px] -translate-x-1/2 -translate-y-1/2 opacity-60" />
-          <img src={logo} alt="" className="size-14 object-contain" />
-          <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            <Scramble text="Garde ton cercle près de toi." />
-          </h2>
-          <p className="max-w-lg text-pretty text-muted-foreground">
-            Installe Cercle Rouge, choisis tes proches, et active la protection quand tu en as besoin.
-          </p>
-          <DownloadButton className="pressable" />
-        </Reveal>
+    <footer className="relative isolate flex min-h-svh flex-col overflow-hidden bg-primary px-5 pt-8 pb-24 text-primary-foreground sm:px-8">
+      <svg aria-hidden="true" className="absolute inset-0 -z-10 size-full opacity-35" preserveAspectRatio="none" viewBox="0 0 100 100">
+        {[0, 1, 2, 3].map((i) => {
+          const m = 8 + i * 10
+          return <rect key={i} x={m} y={m * 0.9} width={100 - 2 * m} height={100 - 1.8 * m} fill="none" stroke="#0b191b" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        })}
+        {[
+          [0, 0], [100, 0], [0, 100], [100, 100], [50, 0], [50, 100], [0, 50], [100, 50], [25, 0], [75, 0], [25, 100], [75, 100],
+        ].map(([x, y], i) => (
+          <line key={i} x1={x} y1={y} x2={38 + x * 0.24} y2={41 + y * 0.18} stroke="#0b191b" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+      <div className="flex items-start justify-between gap-6">
+        <img src={logo} alt="" className="size-12 rounded-full bg-background object-contain p-1" />
+        <pre aria-hidden="true" className="hidden font-mono text-[9px] leading-relaxed opacity-60 sm:block">
+          {"def hello(toi):\n    print('Ton cercle veille')"}
+        </pre>
+        <pre aria-hidden="true" className="hidden text-right font-mono text-[9px] leading-relaxed opacity-60 md:block">
+          {"while protection.active():\n    cercle.veiller()\n    preuves.chiffrer()"}
+        </pre>
       </div>
-    </section>
-  )
-}
-
-function Footer() {
-  return (
-    <footer className="border-t font-mono text-xs">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex items-center gap-2">
-          <img src={logo} alt="" className="size-5 object-contain" />
-          <span className="font-medium text-foreground">Cercle Rouge</span>
-          <span>· Sécurité personnelle, pensée pour Haïti</span>
+      <div className="my-auto flex flex-col items-center gap-10 py-16 text-center">
+        <h2 className="font-pixel text-[clamp(3rem,11vw,8.5rem)] leading-[0.9]">
+          ACTIVE
+          <br />
+          TON CERCLE
+        </h2>
+        <div className="flex flex-wrap justify-center gap-3">
+          <PlusButton href={apkUrl} tone="dark">
+            Télécharger l'APK
+          </PlusButton>
+          <PlusButton href={repoUrl} tone="dark" icon="arrow">
+            Voir le code
+          </PlusButton>
         </div>
-        <nav aria-label="Liens du pied de page" className="flex flex-wrap gap-x-5 gap-y-2">
-          <a className="hover:text-foreground" href="./confidentialite.html">Confidentialité</a>
-          <a className="hover:text-foreground" href={releasesUrl}>Versions</a>
-          <a className="hover:text-foreground" href={repoUrl}>Code source</a>
+      </div>
+      <div className="flex flex-col gap-4 font-mono text-[11px] sm:flex-row sm:items-end sm:justify-between">
+        <nav aria-label="Liens du pied de page" className="flex flex-col gap-1">
+          <a className="hover:underline" href="./confidentialite.html">Confidentialité</a>
+          <a className="hover:underline" href={releasesUrl}>Versions</a>
+          <a className="hover:underline" href={repoUrl}>Code source</a>
         </nav>
+        <span>Cercle Rouge · sécurité personnelle, pensée pour Haïti</span>
       </div>
     </footer>
   )
@@ -324,29 +400,48 @@ function Footer() {
 
 export default function App() {
   return (
-    <div className="crt">
+    <>
       <Boot />
       <a
         href="#contenu"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:shadow"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-9 focus:left-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         Aller au contenu
       </a>
-      <Header />
-      <main id="contenu">
-        <Hero />
-        <Marquee />
-        <Escalation />
-        <SosDemo />
-        <Bento />
-        <Gallery />
-        <Stats />
-        <Privacy />
-        <Download />
-        <Faq />
+      <TabStrip />
+      <ConsoleLog />
+      <div className="lg:mr-(--console-w)">
+        <main id="contenu">
+          <Hero />
+          <Intro />
+          <div id="probleme">
+            <Statement
+              lines={["Le danger", "va vite"]}
+              notes={["// 21:04 · rue déserte\n// réseau : 1 barre", "sortie.fin()\n  .trop_tard();"]}
+            />
+            <Statement
+              lines={["Personne", "ne sait", "où tu es"]}
+              outlineFrom={1}
+              tone="red"
+              notes={["// position : inconnue\n// proches : 0 prévenu", "while (silence) {\n  attendre();\n}"]}
+            />
+            <Statement
+              lines={["Appeler", "n'est pas", "toujours", "possible"]}
+              notes={["// mains occupées\n// écran verrouillé", "appel.impossible\n  = true;"]}
+            />
+          </div>
+          <Solution />
+          <Impact />
+          <Steps />
+          <Features />
+          <Privacy />
+          <Download />
+          <Faq />
+          <Bars />
+        </main>
         <Cta />
-      </main>
-      <Footer />
-    </div>
+      </div>
+      <PillNav />
+    </>
   )
 }

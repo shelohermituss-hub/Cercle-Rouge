@@ -25,7 +25,7 @@ const card = "relative overflow-hidden rounded-xl p-5 sm:p-6"
 /** Section claire vert menthe : les chiffres clés en police pixel. */
 export function Impact() {
   return (
-    <section className="relative bg-[linear-gradient(180deg,#e3fff0_0%,#b9ffd0_45%,#5eff88_100%)] px-4 pt-28 pb-32 text-background sm:px-8">
+    <section className="relative bg-[linear-gradient(180deg,#fff0f1_0%,#ffc9cf_45%,#ff5a6a_100%)] px-4 pt-20 pb-20 text-background sm:px-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 text-center">
         <span className="font-mono text-[10px] tracking-widest uppercase">Cercle Rouge · en chiffres</span>
         <h2 className="max-w-3xl text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] uppercase">
@@ -78,7 +78,7 @@ export function Impact() {
                   transition={{ delay: i * 0.08, duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
                   className={cn(
                     "size-7 rounded-full border-2 sm:size-9",
-                    i < 3 ? "border-primary bg-primary shadow-[0_0_16px_rgb(94_255_136/60%)]" : "border-primary/60",
+                    i < 3 ? "border-signal bg-signal shadow-[0_0_16px_rgb(94_255_136/60%)]" : "border-signal/50",
                   )}
                 />
               ))}

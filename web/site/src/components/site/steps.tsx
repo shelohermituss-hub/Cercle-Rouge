@@ -89,7 +89,7 @@ export function Steps() {
   }
 
   return (
-    <section ref={ref} id="fonctionnement" className="relative h-[300vh]">
+    <section ref={ref} id="fonctionnement" className="relative h-[210vh]">
       <div className="sticky top-7 flex h-[calc(100svh-1.75rem)] flex-col justify-center gap-2 px-3 py-6 sm:px-6">
         <h2 className="mb-4 text-center text-[clamp(1.6rem,4vw,3rem)] leading-[0.95] tracking-[-0.04em] uppercase">
           Reste en sécurité

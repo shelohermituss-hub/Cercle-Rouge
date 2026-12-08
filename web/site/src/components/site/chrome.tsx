@@ -162,13 +162,13 @@ const KEYWORDS = new Set(["if", "while", "true", "false", "this", "return"])
 const TOKEN = /('[^']*')|([\w.]+)(?=\()|(\b\d[\w.]*)|(\b\w+\b)/g
 
 function Line({ text }: { text: string }) {
-  if (text.trimStart().startsWith("//")) return <span className="text-danger/80">{text}</span>
+  if (text.trimStart().startsWith("//")) return <span className="text-primary/80">{text}</span>
   const out: React.ReactNode[] = []
   let last = 0
   for (const m of text.matchAll(TOKEN)) {
     out.push(text.slice(last, m.index))
     const [tok, str, call, num, word] = m
-    const cls = str ? "text-danger" : call ? "text-code" : num ? "text-mint" : word && KEYWORDS.has(word) ? "text-primary" : ""
+    const cls = str ? "text-[#ffb35c]" : call ? "text-code" : num ? "text-mint" : word && KEYWORDS.has(word) ? "text-signal" : ""
     out.push(cls ? <span key={m.index} className={cls}>{tok}</span> : tok)
     last = m.index + tok.length
   }
@@ -283,7 +283,7 @@ export function PillNav() {
     <div className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 lg:right-(--console-w)">
       <nav
         aria-label="Navigation principale"
-        className="pointer-events-auto flex items-center gap-1 rounded-xl border border-primary/30 bg-panel-2/90 p-1 shadow-[0_8px_40px_-12px_rgb(94_255_136/25%)] backdrop-blur-md"
+        className="pointer-events-auto flex items-center gap-1 rounded-xl border border-primary/30 bg-panel-2/90 p-1 shadow-[0_8px_40px_-12px_rgb(255_59_79/30%)] backdrop-blur-md"
       >
         <a
           href="#accueil"

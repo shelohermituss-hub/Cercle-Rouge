@@ -1,61 +1,57 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "@fontsource/pixelify-sans/400.css";
-@import "@fontsource/pixelify-sans/500.css";
+@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Style « console » : fond presque noir, rouge Cercle Rouge dominant,
- * vert signal réservé à « tout va bien / protection active ». Tokens shadcn conservés pour les composants.
- */
+/* Thème shadcn « neutral » ; primary = rouge de la charte Cercle Rouge (#D01F1F, texte blanc 5,4:1). */
 :root {
-  --radius: 0.625rem;
-  --background: #100c0d;
-  --foreground: #ffe3e6;
-  --panel: #1b1416;
-  --panel-2: #151012;
-  --card: #1b1416;
-  --card-foreground: #ffe3e6;
-  --popover: #1b1416;
-  --popover-foreground: #ffe3e6;
-  --primary: #ff3b4f;
-  --primary-foreground: #100c0d;
-  --secondary: #1b1416;
-  --secondary-foreground: #ffe3e6;
-  --muted: #1b1416;
-  --muted-foreground: #b09296;
-  --accent: #261a1d;
-  --accent-foreground: #ffe3e6;
-  --destructive: #ff3346;
-  --border: #3a2a2e;
-  --input: #3a2a2e;
-  --ring: #ff3b4f;
-  --mint: #ffb3bc;
-  --dim: #7d5f64;
-  --code: #569cd6;
-  --danger: #ff3346;
-  --signal: #5eff88;
-  --console-w: 0px;
+  --radius: 0.75rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.555 0.208 27.5);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.555 0.208 27.5);
+  --brand-soft: oklch(0.965 0.02 25);
 }
 
-@media (min-width: 1024px) {
-  :root {
-    --console-w: 300px;
-  }
-}
-@media (min-width: 1440px) {
-  :root {
-    --console-w: 340px;
-  }
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.185 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.58 0.215 27.5);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.225 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.58 0.215 27.5);
+  --brand-soft: oklch(0.24 0.05 25);
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --font-pixel: "Pixelify Sans", "Geist Mono Variable", monospace;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -74,22 +70,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-panel: var(--panel);
-  --color-panel-2: var(--panel-2);
-  --color-mint: var(--mint);
-  --color-dim: var(--dim);
-  --color-code: var(--code);
-  --color-danger: var(--danger);
-  --color-signal: var(--signal);
+  --color-brand-soft: var(--brand-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-}
-
-@theme {
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -98,90 +83,13 @@
   }
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground antialiased;
-    letter-spacing: -0.01em;
-  }
-  ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    font-feature-settings: "cv11", "ss01";
   }
   section[id] {
-    scroll-margin-top: 2rem;
-  }
-}
-
-@utility pressable {
-  transition: transform 160ms var(--ease-out-strong);
-  &:active {
-    transform: scale(0.97);
-  }
-}
-
-/* Texte pixel lumineux et sa variante « contour ». */
-@utility glow {
-  text-shadow:
-    0 0 18px color-mix(in oklab, currentColor 55%, transparent),
-    0 0 2px color-mix(in oklab, currentColor 80%, transparent);
-}
-@utility outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--foreground);
-  text-shadow: none;
-}
-
-/* Lignes de balayage (dans un cadre) */
-@utility scanlines {
-  background-image: repeating-linear-gradient(to bottom, rgb(0 0 0 / 22%) 0 1px, transparent 1px 3px);
-}
-
-/* Faisceau lumineux qui « bave » au-dessus d'un énoncé */
-@keyframes beam {
-  0%,
-  100% {
-    transform: translateX(-8%) scaleX(0.9);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateX(8%) scaleX(1.05);
-    opacity: 0.9;
-  }
-}
-.beam {
-  animation: beam 5s var(--ease-in-out-strong) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-.caret::after {
-  content: "▌";
-  margin-left: 1px;
-  animation: blink 1s steps(1) infinite;
-}
-
-/* Mosaïque de pixels (panneaux Écouter / Vérifier / Alerter) */
-@keyframes pix {
-  0%,
-  100% {
-    opacity: var(--o, 0.15);
-  }
-  50% {
-    opacity: 0.02;
-  }
-}
-.pix {
-  animation: pix var(--d, 4s) ease-in-out var(--delay, 0s) infinite;
-}
-
-/* Barres verticales de la transition vers le vert final */
-@keyframes bars {
-  to {
-    background-position: 240px 0;
+    scroll-margin-top: 5rem;
   }
 }
 
@@ -198,42 +106,42 @@
   }
 }
 
-/* Silhouette du veilleur : respiration, balayage du visage, glitch ponctuel */
-@keyframes breathe {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-0.6%) scale(1.012); }
-}
-@keyframes scan {
-  0% { transform: translateY(0); opacity: 0; }
-  10% { opacity: 0.8; }
-  60% { transform: translateY(900%); opacity: 0; }
-  100% { transform: translateY(900%); opacity: 0; }
-}
-@keyframes fig-glitch {
-  0%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
-  88% { opacity: 0.55; transform: translateX(-2%); clip-path: inset(22% 0 58% 0); }
-  91% { opacity: 0.55; transform: translateX(2.5%); clip-path: inset(48% 0 30% 0); }
-  94% { opacity: 0.4; transform: translateX(-1%); clip-path: inset(66% 0 12% 0); }
-}
-@keyframes body-jolt {
-  0%, 87%, 95%, 100% { transform: none; }
-  89% { transform: translateX(1%) skewX(-2deg); }
-  92% { transform: translateX(-1%); }
-}
-@keyframes letter-glitch {
-  0%, 90%, 100% { color: inherit; transform: none; opacity: 1; }
-  92% { color: #ff3346; transform: translateX(4%); opacity: 0.6; }
-  95% { color: #7f9e91; transform: translateX(-3%); }
-}
-.figure { animation: breathe 6s ease-in-out infinite; }
-.figure-body { animation: body-jolt 5s steps(1) infinite; }
-.figure-glitch { animation: fig-glitch 5s steps(1) infinite; }
-.figure-scan { animation: scan 4s ease-in-out infinite; }
-.letter-glitch { animation: letter-glitch 3.4s steps(1) infinite; }
+/* ---------- Motion (courbes d'Emil Kowalski ; tout est figé si « réduire les animations ») ---------- */
+@theme {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --animate-ring: ring 3.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-wave: wave 1.1s ease-in-out infinite;
+  --animate-dash: dash 2.4s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shine: shine 4s linear infinite;
 
-/* Lente dérive de caméra sur le quartier */
-@keyframes drift {
-  0%, 100% { transform: scale(1.04) translate(0, 0); }
-  50% { transform: scale(1.1) translate(-1.5%, -1%); }
+  @keyframes ring {
+    0% { transform: scale(0.55); opacity: 0; }
+    15% { opacity: 0.55; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -40; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
 }
-.city-drift { animation: drift 40s ease-in-out infinite; }
+
+@utility pressable {
+  transition: transform 160ms var(--ease-out-strong);
+  &:active { transform: scale(0.97); }
+}

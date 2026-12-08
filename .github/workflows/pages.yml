@@ -1,10 +1,19 @@
-# Page de suivi des proches (S3.08) publiée sur GitHub Pages : https://shelohermituss-hub.github.io/Cercle-Rouge/#t=<jeton>
+# GitHub Pages : https://shelohermituss-hub.github.io/Cercle-Rouge/
+# - /                      site de présentation (web/site, Vite + React + shadcn/ui), liens APK des releases
+# - /suivi.html#t=<jeton>  page de suivi des proches (S3.08) ; /#t=<jeton> y renvoie (lien des APK déjà distribuées)
+# - /accord.html, /confidentialite.html  inchangées
 # Le jeton est dans le fragment (#) : il n'est jamais envoyé à GitHub. Activer une fois : Settings → Pages → Source « GitHub Actions ».
 name: pages
 on:
   push:
-    branches: [main, ccr-38a56721-9a8jjx]
-    paths: [web/track/**, .github/workflows/pages.yml]
+    branches: [main, ccr-f0a8f6e6-r8j47p]
+    paths: [web/track/**, web/site/**, .github/workflows/pages.yml]
+  # Nouvelle release APK (créée par « Publication APK ») : on régénère les liens de téléchargement.
+  workflow_run:
+    workflows: ["Publication APK"]
+    types: [completed]
+  release:
+    types: [published, edited, deleted]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,15 +30,35 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Taille de la page (< 200 Ko hors tuiles de carte)
+      - name: Taille de la page de suivi (< 200 Ko hors tuiles de carte)
         run: |
           size=$(du -cb web/track/index.html web/track/track.js web/track/track.css web/track/vendor/leaflet.js web/track/vendor/leaflet.css | tail -1 | cut -f1)
           gz=$(cat web/track/index.html web/track/track.js web/track/track.css web/track/vendor/leaflet.js web/track/vendor/leaflet.css | gzip -9 | wc -c)
           echo "brut=$size octets, gzip=$gz octets"
           test "$gz" -lt 204800
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/site/package-lock.json
+      - name: Site de présentation
+        working-directory: web/site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm ci
+          node scripts/releases.mjs
+          npm run build
+      - name: Assemblage (site + page de suivi)
+        run: |
+          mkdir -p _site
+          cp -r web/track/. _site/
+          mv _site/index.html _site/suivi.html
+          cp -r web/site/dist/. _site/
+          test -f _site/suivi.html && test -f _site/accord.html && test -f _site/confidentialite.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/track
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Les APK déjà distribuées envoient aux proches …/Cercle-Rouge/#t=<jeton> : on garde ce lien vivant
+      // en renvoyant vers la page de suivi. Le jeton reste dans le fragment (jamais envoyé au serveur).
+      if (/(^#|&)t=/.test(location.hash)) location.replace("suivi.html" + location.hash);
+      if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.classList.add("dark");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Cercle Rouge · Ta sécurité, tes proches, au bon moment</title>
+    <meta name="description" content="Cercle Rouge est une application Android de sécurité personnelle : détection locale des signaux de détresse, alerte graduée de tes proches, trajet protégé et preuves chiffrées. Ton téléphone n'écoute que quand tu l'actives." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cercle Rouge · application de sécurité personnelle" />
+    <meta property="og:description" content="Détection locale, alerte de tes proches, trajet protégé, preuves chiffrées. Pour Android." />
+    <meta property="og:image" content="https://shelohermituss-hub.github.io/Cercle-Rouge/og.png" />
+    <meta property="og:locale" content="fr_FR" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

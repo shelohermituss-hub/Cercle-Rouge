@@ -56,17 +56,17 @@ function Figure() {
     <svg viewBox="0 0 400 520" className="size-full" preserveAspectRatio="xMidYMax meet">
       <defs>
         <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d9ffe6" />
-          <stop offset="1" stopColor="#7ee8a0" />
+          <stop offset="0" stopColor="#ffe6e9" />
+          <stop offset="1" stopColor="#ff8a95" />
         </linearGradient>
       </defs>
       {/* épaules + capuche */}
       <path
         d="M-20 520 C 10 430 90 400 130 380 C 110 340 92 290 96 230 C 100 120 150 52 205 50 C 268 48 316 118 314 220 C 312 290 292 340 270 378 C 320 400 400 430 430 520 Z"
-        fill="#0b191b"
-        stroke="#98feb8"
+        fill="#100c0d"
+        stroke="#ff8a95"
         strokeWidth="3"
-        style={{ filter: "drop-shadow(0 0 10px #98feb8)" }}
+        style={{ filter: "drop-shadow(0 0 10px #ff5a6a)" }}
       />
       {/* visage vide, bord inférieur en escalier de pixels */}
       <path
@@ -78,7 +78,7 @@ function Figure() {
   return (
     <div aria-hidden="true" className="figure absolute inset-x-0 bottom-0 mx-auto h-[72%] w-full max-w-[44rem]">
       <div className="figure-body absolute inset-0">{shape}</div>
-      <div className="figure-glitch absolute inset-0 text-danger mix-blend-multiply">{shape}</div>
+      <div className="figure-glitch absolute inset-0 mix-blend-multiply hue-rotate-180">{shape}</div>
       <div className="figure-scan absolute inset-x-[30%] top-[18%] h-[3%] bg-white/60 blur-sm" />
     </div>
   )
@@ -88,7 +88,7 @@ function Figure() {
 function Grid() {
   const reduce = useReducedMotion()
   return (
-    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#e6fff0,#c8ffd9_55%,#a6fcc0)] text-background">
+    <div className="relative overflow-hidden bg-[linear-gradient(180deg,#fff2f3,#ffd9dd_55%,#ffbcc4)] text-background">
       <h3 className="sr-only">Cercle Rouge, ton veilleur</h3>
       <Figure />
       <div className="relative grid grid-cols-6">
@@ -132,7 +132,7 @@ function Grid() {
         </p>
         <div className="pointer-events-none absolute right-[3%] bottom-[3%] flex w-[34%] flex-col gap-2 text-white mix-blend-difference">
           <span className="flex items-center gap-2 text-[clamp(0.9rem,2vw,1.5rem)]">
-            <span className="size-2.5 bg-[#00ccb9]" /> Veilleur
+            <span className="size-2.5 bg-[#a1ff77]" /> Veilleur
           </span>
           <span className="text-[clamp(0.8rem,1.7vw,1.25rem)] leading-tight">
             Local.

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 /** Phase partagée avec le plan animé (`city.tsx`). */
 export const demo = { phase: 0 }
 
-const SPOTS = ["left-[8%] top-[30%] md:left-[14%] md:top-[40%]", "left-[30%] top-[38%] md:left-[44%] md:top-[34%]"]
+const SPOTS = ["left-[6%] top-[23%] md:left-[14%] md:top-[40%]", "left-[36%] top-[23%] md:left-[44%] md:top-[34%]"]
 const ease = [0.23, 1, 0.32, 1] as const
 
 function Tag({ children, className }: { children: string; className?: string }) {
@@ -80,7 +80,7 @@ export function DetectCard() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.98, filter: "blur(6px)" }}
             transition={{ duration: 0.4, ease }}
-            className={cn("absolute w-[min(64vw,18rem)]", SPOTS[spot])}
+            className={cn("absolute w-[min(56vw,18rem)]", SPOTS[spot])}
           >
             <Tag className="-top-7 left-0">SIGNAL_DÉTECTÉ !</Tag>
             <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl border-2 border-danger bg-black/45 backdrop-blur-md">

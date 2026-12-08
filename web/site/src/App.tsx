@@ -161,7 +161,7 @@ function Privacy() {
       <div className="grid w-full max-w-5xl gap-3 md:grid-cols-2">
         {(
           [
-            ["assert(garanties)", "Ce que Cercle Rouge garantit", promises, CheckIcon, "text-primary"],
+            ["assert(garanties)", "Ce que Cercle Rouge garantit", promises, CheckIcon, "text-signal"],
             ["deny(interdits)", "Ce qu'il ne fera jamais", never, XIcon, "text-danger"],
           ] as const
         ).map(([tag, title, list, Icon, color]) => (
@@ -343,7 +343,7 @@ function Bars() {
         className="absolute inset-0 [animation:bars_12s_linear_infinite] [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"
         style={{
           backgroundImage:
-            "repeating-linear-gradient(90deg,#5eff88 0 38px,#2a9b5c 38px 64px,#98feb8 64px 120px,#1d6b43 120px 150px,#5eff88 150px 240px)",
+            "repeating-linear-gradient(90deg,#ff3b4f 0 38px,#9b1d2b 38px 64px,#ff8a95 64px 120px,#5e121b 120px 150px,#ff3b4f 150px 240px)",
         }}
       />
       <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-primary" />
@@ -363,12 +363,12 @@ function Cta() {
       <svg aria-hidden="true" className="absolute inset-0 -z-10 size-full opacity-35" preserveAspectRatio="none" viewBox="0 0 100 100">
         {[0, 1, 2, 3].map((i) => {
           const m = 8 + i * 10
-          return <rect key={i} x={m} y={m * 0.9} width={100 - 2 * m} height={100 - 1.8 * m} fill="none" stroke="#0b191b" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          return <rect key={i} x={m} y={m * 0.9} width={100 - 2 * m} height={100 - 1.8 * m} fill="none" stroke="#100c0d" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         })}
         {[
           [0, 0], [100, 0], [0, 100], [100, 100], [50, 0], [50, 100], [0, 50], [100, 50], [25, 0], [75, 0], [25, 100], [75, 100],
         ].map(([x, y], i) => (
-          <line key={i} x1={x} y1={y} x2={38 + x * 0.24} y2={41 + y * 0.18} stroke="#0b191b" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line key={i} x1={x} y1={y} x2={38 + x * 0.24} y2={41 + y * 0.18} stroke="#100c0d" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         ))}
       </svg>
       <div className="flex items-start justify-between gap-6">

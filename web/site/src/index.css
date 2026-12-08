@@ -8,35 +8,36 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Style « console » : fond sarcelle très sombre, accent vert signal (= veilleur actif),
- * rouge Cercle Rouge réservé au danger et à la marque. Tokens shadcn conservés pour les composants.
+ * Style « console » : fond presque noir, rouge Cercle Rouge dominant,
+ * vert signal réservé à « tout va bien / protection active ». Tokens shadcn conservés pour les composants.
  */
 :root {
   --radius: 0.625rem;
-  --background: #0b191b;
-  --foreground: #c8ffd9;
-  --panel: #112529;
-  --panel-2: #0e1f22;
-  --card: #112529;
-  --card-foreground: #c8ffd9;
-  --popover: #112529;
-  --popover-foreground: #c8ffd9;
-  --primary: #5eff88;
-  --primary-foreground: #0b191b;
-  --secondary: #112529;
-  --secondary-foreground: #c8ffd9;
-  --muted: #112529;
-  --muted-foreground: #7f9e91;
-  --accent: #183236;
-  --accent-foreground: #c8ffd9;
+  --background: #100c0d;
+  --foreground: #ffe3e6;
+  --panel: #1b1416;
+  --panel-2: #151012;
+  --card: #1b1416;
+  --card-foreground: #ffe3e6;
+  --popover: #1b1416;
+  --popover-foreground: #ffe3e6;
+  --primary: #ff3b4f;
+  --primary-foreground: #100c0d;
+  --secondary: #1b1416;
+  --secondary-foreground: #ffe3e6;
+  --muted: #1b1416;
+  --muted-foreground: #b09296;
+  --accent: #261a1d;
+  --accent-foreground: #ffe3e6;
   --destructive: #ff3346;
-  --border: #283c40;
-  --input: #283c40;
-  --ring: #5eff88;
-  --mint: #98feb8;
-  --dim: #547165;
+  --border: #3a2a2e;
+  --input: #3a2a2e;
+  --ring: #ff3b4f;
+  --mint: #ffb3bc;
+  --dim: #7d5f64;
   --code: #569cd6;
   --danger: #ff3346;
+  --signal: #5eff88;
   --console-w: 0px;
 }
 
@@ -79,6 +80,7 @@
   --color-dim: var(--dim);
   --color-code: var(--code);
   --color-danger: var(--danger);
+  --color-signal: var(--signal);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -228,3 +230,10 @@
 .figure-glitch { animation: fig-glitch 5s steps(1) infinite; }
 .figure-scan { animation: scan 4s ease-in-out infinite; }
 .letter-glitch { animation: letter-glitch 3.4s steps(1) infinite; }
+
+/* Lente dérive de caméra sur le quartier */
+@keyframes drift {
+  0%, 100% { transform: scale(1.04) translate(0, 0); }
+  50% { transform: scale(1.1) translate(-1.5%, -1%); }
+}
+.city-drift { animation: drift 40s ease-in-out infinite; }

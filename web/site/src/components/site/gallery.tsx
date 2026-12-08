@@ -3,7 +3,7 @@ import { motion } from "motion/react"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { Phone } from "@/components/site/phone"
-import { Badge } from "@/components/ui/badge"
+import { SectionLabel } from "@/components/site/section-label"
 import { Button } from "@/components/ui/button"
 import { screen } from "@/lib/screens"
 
@@ -23,13 +23,10 @@ export function Gallery() {
   const scroll = (dir: number) => track.current?.scrollBy({ left: dir * 320, behavior: "smooth" })
 
   return (
-    <section id="ecrans" className="overflow-hidden border-t bg-muted/40 py-24 sm:py-32">
+    <section id="ecrans" className="overflow-hidden border-t py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="flex max-w-xl flex-col items-start gap-3">
-            <Badge variant="outline">L'application</Badge>
-            <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-5xl">Claire, calme, faite pour les moments difficiles.</h2>
-          </div>
+          <SectionLabel align="left" index="04" label="interface" title="Claire, calme, faite pour les moments difficiles." />
           <div className="flex gap-2">
             <Button variant="outline" size="icon" className="pressable" onClick={() => scroll(-1)} aria-label="Écrans précédents">
               <ArrowLeftIcon />
@@ -57,6 +54,7 @@ export function Gallery() {
           >
             <Phone src={screen(s.name)} alt={`Écran ${s.title}`} className="w-[240px] transition-transform duration-300 ease-out [@media(hover:hover)]:hover:-translate-y-2" />
             <figcaption className="flex w-[240px] flex-col gap-0.5 px-1">
+              <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")} · {s.name.replace("Verre", "").toLowerCase()}</span>
               <span className="font-semibold">{s.title}</span>
               <span className="text-sm text-muted-foreground">{s.text}</span>
             </figcaption>

@@ -19,18 +19,14 @@ const nav = [
 export function Header() {
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(false)
-  const [overHero, setOverHero] = useState(true)
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setScrolled(y > 12)
-    setOverHero(y < window.innerHeight * 0.85)
-  })
+  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12))
 
   return (
     <motion.header
       initial={{ y: -16, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
-      className={cn("fixed inset-x-0 top-0 z-40 px-3 pt-3", overHero && "dark")}
+      className="fixed inset-x-0 top-0 z-40 px-3 pt-3"
     >
       <div
         className={cn(
@@ -44,8 +40,8 @@ export function Header() {
         </a>
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
           {nav.map((item) => (
-            <Button key={item.href} variant="ghost" size="sm" asChild>
-              <a href={item.href}>{item.label}</a>
+            <Button key={item.href} variant="ghost" size="sm" className="font-mono text-xs" asChild>
+              <a href={item.href} className="glitch">{item.label.toLowerCase()}</a>
             </Button>
           ))}
         </nav>

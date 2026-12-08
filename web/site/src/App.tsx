@@ -16,7 +16,11 @@ import { Gallery } from "@/components/site/gallery"
 import { Header } from "@/components/site/header"
 import { Hero } from "@/components/site/hero"
 import { Marquee } from "@/components/site/marquee"
+import { Radar } from "@/components/site/radar"
+import { Scramble } from "@/components/site/scramble"
 import { Reveal } from "@/components/site/reveal"
+import { SectionLabel, onSpot } from "@/components/site/section-label"
+import { Boot } from "@/components/site/boot"
 import { SosDemo } from "@/components/site/sos-demo"
 import { Stats } from "@/components/site/stats"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -73,28 +77,20 @@ const faq = [
   },
 ]
 
-function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
-  return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
-      <Badge variant="outline">{eyebrow}</Badge>
-      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {text && <p className="text-lg text-pretty text-muted-foreground">{text}</p>}
-    </div>
-  )
-}
-
 function Privacy() {
   return (
-    <section id="vie-privee" className="border-t bg-muted/40 py-20 sm:py-24">
+    <section id="vie-privee" className="border-t py-24 sm:py-32">
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Vie privée"
+        <SectionLabel
+          index="05"
+          label="vie privée"
           title="Ton téléphone n'est pas un mouchard"
           text="La sécurité ne doit pas coûter ta vie privée. Ces règles sont écrites dans la conception de l'application."
         />
         <Reveal className="grid gap-6 lg:grid-cols-2">
-          <Card>
+          <Card onPointerMove={onSpot} className="spotlight bg-card/60">
             <CardHeader>
+              <span className="font-mono text-xs text-signal">assert(garanties)</span>
               <CardTitle className="text-lg">Ce que Cercle Rouge garantit</CardTitle>
               <CardDescription>Données minimales, chiffrement, et toujours ton consentement.</CardDescription>
             </CardHeader>
@@ -102,15 +98,16 @@ function Privacy() {
               <ul className="flex flex-col gap-4">
                 {promises.map((p) => (
                   <li key={p} className="flex gap-3 text-sm leading-relaxed">
-                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                    <CheckIcon className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden="true" />
                     {p}
                   </li>
                 ))}
               </ul>
             </CardContent>
           </Card>
-          <Card>
+          <Card onPointerMove={onSpot} className="spotlight bg-card/60">
             <CardHeader>
+              <span className="font-mono text-xs text-primary">deny(interdits)</span>
               <CardTitle className="text-lg">Ce qu'il ne fera jamais</CardTitle>
               <CardDescription>Des interdits, pas des options.</CardDescription>
             </CardHeader>
@@ -118,7 +115,7 @@ function Privacy() {
               <ul className="flex flex-col gap-4">
                 {never.map((p) => (
                   <li key={p} className="flex gap-3 text-sm leading-relaxed">
-                    <XIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <XIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                     {p}
                   </li>
                 ))}
@@ -142,16 +139,17 @@ function Privacy() {
 function Download() {
   const older = releases.slice(1)
   return (
-    <section id="telecharger" className="py-20 sm:py-24">
+    <section id="telecharger" className="border-t py-24 sm:py-32">
       <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Télécharger"
+        <SectionLabel
+          index="06"
+          label="installation"
           title="Installe Cercle Rouge"
           text="Téléchargement direct de l'APK depuis les versions publiées sur GitHub."
         />
 
         {latest && latestApk ? (
-          <Card className="overflow-hidden pb-0">
+          <Card onPointerMove={onSpot} className="spotlight brackets overflow-hidden bg-card/60 pb-0">
             <CardHeader>
               <div className="flex flex-wrap items-center gap-2">
                 <CardTitle className="text-xl">Cercle Rouge {latest.tag}</CardTitle>
@@ -162,7 +160,13 @@ function Download() {
                 Publiée le {formatDate(latest.publishedAt)} · APK · {formatSize(latestApk.size)} · Android 10+
               </CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <CardContent className="flex flex-col gap-5">
+              <div aria-hidden="true" className="dark overflow-x-auto rounded-lg border border-white/10 bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-muted-foreground">
+                <span className="text-primary">$</span> curl -LO <span className="text-foreground">…/{latestApk.name}</span>
+                <br />
+                <span className="text-signal">✓</span> {formatSize(latestApk.size)} · android ≥ 10 · {latest.prerelease ? "build de test" : "stable"}
+              </div>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <DownloadButton />
               <Button size="lg" variant="ghost" asChild>
                 <a href={latest.url}>
@@ -170,6 +174,7 @@ function Download() {
                   <ExternalLinkIcon data-icon="inline-end" />
                 </a>
               </Button>
+              </div>
             </CardContent>
             <div className="mt-2 border-t bg-muted/50 px-6 py-5">
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold">
@@ -183,7 +188,7 @@ function Download() {
                   "Lance Cercle Rouge et laisse-toi guider : proches, phrase secrète, durée de conservation.",
                 ].map((s, i) => (
                   <li key={s} className="flex gap-2.5">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-foreground text-[11px] font-semibold text-background tabular-nums">
+                    <span className="grid size-5 shrink-0 place-items-center rounded font-mono text-[11px] font-semibold text-primary ring-1 ring-primary/40 tabular-nums">
                       {i + 1}
                     </span>
                     {s}
@@ -256,9 +261,9 @@ function Download() {
 
 function Faq() {
   return (
-    <section id="faq" className="border-t bg-muted/40 py-20 sm:py-24">
+    <section id="faq" className="border-t py-24 sm:py-32">
       <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 sm:px-6">
-        <SectionHeading eyebrow="FAQ" title="Questions fréquentes" />
+        <SectionLabel index="07" label="faq" title="Questions fréquentes" />
         <Reveal>
         <Card className="py-2">
           <CardContent>
@@ -280,17 +285,13 @@ function Faq() {
 
 function Cta() {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="border-t py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="dark relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-3xl border bg-background px-6 py-20 text-center text-foreground sm:px-12">
-          <div aria-hidden="true" className="absolute top-1/2 left-1/2 -z-10 size-[640px] -translate-x-1/2 -translate-y-1/2">
-            {[0, 1.2, 2.4].map((d) => (
-              <span key={d} className="absolute inset-0 rounded-full border border-primary/40 motion-safe:animate-ring" style={{ animationDelay: `${d}s` }} />
-            ))}
-          </div>
+        <Reveal className="brackets relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-3xl border bg-brand-soft/60 px-6 py-20 text-center text-foreground sm:px-12">
+          <Radar className="absolute top-1/2 left-1/2 -z-10 size-[640px] -translate-x-1/2 -translate-y-1/2 opacity-60" />
           <img src={logo} alt="" className="size-14 object-contain" />
           <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            Garde ton cercle près de toi.
+            <Scramble text="Garde ton cercle près de toi." />
           </h2>
           <p className="max-w-lg text-pretty text-muted-foreground">
             Installe Cercle Rouge, choisis tes proches, et active la protection quand tu en as besoin.
@@ -304,7 +305,7 @@ function Cta() {
 
 function Footer() {
   return (
-    <footer className="border-t">
+    <footer className="border-t font-mono text-xs">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-2">
           <img src={logo} alt="" className="size-5 object-contain" />
@@ -323,7 +324,8 @@ function Footer() {
 
 export default function App() {
   return (
-    <>
+    <div className="crt">
+      <Boot />
       <a
         href="#contenu"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:shadow"
@@ -345,6 +347,6 @@ export default function App() {
         <Cta />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

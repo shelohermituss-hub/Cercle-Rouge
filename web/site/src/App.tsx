@@ -5,10 +5,11 @@ import { Accordion as AccordionPrimitive } from "radix-ui"
 import logo from "@/assets/logo.png"
 import { Boot } from "@/components/site/boot"
 import { ConsoleLog, PillNav, PlusButton, TabStrip, apkUrl } from "@/components/site/chrome"
-import { Dither } from "@/components/site/dither"
+import { City } from "@/components/site/city"
+import { DetectCard } from "@/components/site/detect-card"
 import { Impact } from "@/components/site/impact"
 import { Solution } from "@/components/site/solution"
-import { Statement } from "@/components/site/statements"
+import { Problem } from "@/components/site/statements"
 import { Steps } from "@/components/site/steps"
 import { formatDate, formatSize, latest, releases, releasesUrl, repoUrl } from "@/lib/releases"
 
@@ -27,29 +28,37 @@ function Hero() {
         }
   return (
     <section id="accueil" className="relative flex min-h-svh flex-col overflow-hidden pt-7">
-      <Dither className="absolute inset-0 size-full" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background to-transparent" />
-      <div className="relative grid gap-8 px-5 pt-8 sm:px-8 md:grid-cols-[1.4fr_1fr] md:pt-10">
-        <motion.h1
-          {...fade(0.1)}
-          className="text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[0.98] font-light tracking-[-0.045em] text-primary"
-        >
-          Si tu es en danger,
-          <br />
-          tes proches le savent.
-        </motion.h1>
-        <motion.div {...fade(0.3)} className="flex max-w-sm flex-col items-start gap-5 md:justify-self-end">
-          <p className="text-sm leading-snug text-foreground/90">
-            Cercle Rouge est une application Android de sécurité personnelle. Pendant un trajet, une sortie ou une
-            urgence, elle écoute localement les signaux de détresse, te demande si tout va bien, puis alerte ton
-            cercle de proches avec ta position.
-          </p>
-          <PlusButton href={apkUrl}>{latestApk ? "Télécharger l'APK" : "Voir les versions"}</PlusButton>
-        </motion.div>
-      </div>
+      <City className="absolute inset-0 size-full" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-50"
+        style={{ backgroundImage: "repeating-linear-gradient(90deg,rgb(0 0 0/45%) 0 1px,transparent 1px 3px)" }}
+      />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-background via-background/70 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-background via-background/85 xl:h-1/3 xl:via-background/60 to-transparent" />
+      <DetectCard />
+      <motion.h1
+        {...fade(0.1)}
+        className="relative px-5 pt-8 text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[0.98] font-light tracking-[-0.045em] text-primary sm:px-8 md:pt-10 xl:max-w-[60%]"
+      >
+        Si tu es en danger,
+        <br />
+        tes proches le savent.
+      </motion.h1>
+      <motion.div
+        {...fade(0.3)}
+        className="relative mt-auto flex max-w-md flex-col items-start gap-5 px-5 pb-24 sm:px-8 xl:absolute xl:top-[4.25rem] xl:right-0 xl:mt-0 xl:max-w-sm xl:pb-0"
+      >
+        <p className="text-base leading-snug text-foreground/90 xl:text-sm">
+          Cercle Rouge est une application Android de sécurité personnelle. Pendant un trajet, une sortie ou une
+          urgence, elle écoute localement les signaux de détresse, te demande si tout va bien, puis alerte ton
+          cercle de proches avec ta position.
+        </p>
+        <PlusButton href={apkUrl}>{latestApk ? "Télécharger l'APK" : "Voir les versions"}</PlusButton>
+      </motion.div>
       <motion.ul
         {...fade(0.5)}
-        className="relative mt-auto flex flex-wrap gap-x-6 gap-y-1 px-5 pb-24 font-mono text-[10px] text-mint/80 sm:px-8"
+        className="relative mt-auto hidden flex-wrap gap-x-6 gap-y-1 px-8 pb-24 font-mono text-[10px] text-mint/80 xl:flex"
       >
         <li>// android 10+</li>
         <li>// écoute 100 % locale</li>
@@ -62,7 +71,7 @@ function Hero() {
 
 function Intro() {
   return (
-    <section className="flex min-h-[80svh] flex-col items-center justify-center gap-6 px-6 py-24 text-center">
+    <section className="flex flex-col items-center justify-center gap-6 px-6 py-24 text-center sm:py-32">
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -91,7 +100,7 @@ const features = [
 
 function Features() {
   return (
-    <section className="flex flex-col items-center gap-14 px-4 py-28 sm:px-8">
+    <section className="flex flex-col items-center gap-14 px-4 py-20 sm:px-8">
       <div className="flex flex-col items-center gap-5 text-center">
         <span className="font-mono text-[10px] tracking-widest text-foreground/70 uppercase">L'application</span>
         <h2 className="max-w-2xl text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-primary uppercase">
@@ -143,7 +152,7 @@ const never = [
 
 function Privacy() {
   return (
-    <section id="vie-privee" className="flex flex-col items-center gap-14 px-4 py-28 sm:px-8">
+    <section id="vie-privee" className="flex flex-col items-center gap-14 px-4 py-20 sm:px-8">
       <h2 className="max-w-3xl text-center text-[clamp(2rem,4.6vw,3.4rem)] leading-[1] font-light tracking-[-0.045em] text-primary">
         Ton téléphone n'est pas un mouchard.
         <br />
@@ -182,7 +191,7 @@ function Privacy() {
 function Download() {
   const older = releases.slice(1)
   return (
-    <section id="telecharger" className="flex flex-col items-center gap-12 px-4 py-28 sm:px-8">
+    <section id="telecharger" className="flex flex-col items-center gap-12 px-4 py-20 sm:px-8">
       <div className="flex flex-col items-center gap-5 text-center">
         <span className="font-mono text-[10px] tracking-widest text-foreground/70 uppercase">Installation</span>
         <h2 className="text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-primary uppercase">
@@ -299,7 +308,7 @@ const faq = [
 
 function Faq() {
   return (
-    <section id="faq" className="flex flex-col items-center gap-12 px-4 py-28 sm:px-8">
+    <section id="faq" className="flex flex-col items-center gap-12 px-4 py-20 sm:px-8">
       <h2 className="text-[clamp(1.8rem,4.4vw,3.2rem)] leading-[0.98] tracking-[-0.04em] text-primary uppercase">
         Questions fréquentes
       </h2>
@@ -329,7 +338,7 @@ function Faq() {
 /** Barres verticales qui font glisser la page vers le vert final. */
 function Bars() {
   return (
-    <div aria-hidden="true" className="relative flex h-[70svh] items-start justify-center overflow-hidden pt-24">
+    <div aria-hidden="true" className="relative flex h-[45svh] items-start justify-center overflow-hidden pt-16">
       <div
         className="absolute inset-0 [animation:bars_12s_linear_infinite] [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"
         style={{
@@ -350,7 +359,7 @@ function Bars() {
 /** Appel final : fond vert, grille en perspective, pied de page. */
 function Cta() {
   return (
-    <footer className="relative isolate flex min-h-svh flex-col overflow-hidden bg-primary px-5 pt-8 pb-24 text-primary-foreground sm:px-8">
+    <footer className="relative isolate flex min-h-[85svh] flex-col overflow-hidden bg-primary px-5 pt-8 pb-24 text-primary-foreground sm:px-8">
       <svg aria-hidden="true" className="absolute inset-0 -z-10 size-full opacity-35" preserveAspectRatio="none" viewBox="0 0 100 100">
         {[0, 1, 2, 3].map((i) => {
           const m = 8 + i * 10
@@ -371,7 +380,7 @@ function Cta() {
           {"while protection.active():\n    cercle.veiller()\n    preuves.chiffrer()"}
         </pre>
       </div>
-      <div className="my-auto flex flex-col items-center gap-10 py-16 text-center">
+      <div className="my-auto flex flex-col items-center gap-10 py-10 text-center">
         <h2 className="font-pixel text-[clamp(3rem,11vw,8.5rem)] leading-[0.9]">
           ACTIVE
           <br />
@@ -414,22 +423,7 @@ export default function App() {
         <main id="contenu">
           <Hero />
           <Intro />
-          <div id="probleme">
-            <Statement
-              lines={["Le danger", "va vite"]}
-              notes={["// 21:04 · rue déserte\n// réseau : 1 barre", "sortie.fin()\n  .trop_tard();"]}
-            />
-            <Statement
-              lines={["Personne", "ne sait", "où tu es"]}
-              outlineFrom={1}
-              tone="red"
-              notes={["// position : inconnue\n// proches : 0 prévenu", "while (silence) {\n  attendre();\n}"]}
-            />
-            <Statement
-              lines={["Appeler", "n'est pas", "toujours", "possible"]}
-              notes={["// mains occupées\n// écran verrouillé", "appel.impossible\n  = true;"]}
-            />
-          </div>
+          <Problem />
           <Solution />
           <Impact />
           <Steps />

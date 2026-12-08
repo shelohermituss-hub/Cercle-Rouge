@@ -195,3 +195,36 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Silhouette du veilleur : respiration, balayage du visage, glitch ponctuel */
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-0.6%) scale(1.012); }
+}
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  60% { transform: translateY(900%); opacity: 0; }
+  100% { transform: translateY(900%); opacity: 0; }
+}
+@keyframes fig-glitch {
+  0%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  88% { opacity: 0.55; transform: translateX(-2%); clip-path: inset(22% 0 58% 0); }
+  91% { opacity: 0.55; transform: translateX(2.5%); clip-path: inset(48% 0 30% 0); }
+  94% { opacity: 0.4; transform: translateX(-1%); clip-path: inset(66% 0 12% 0); }
+}
+@keyframes body-jolt {
+  0%, 87%, 95%, 100% { transform: none; }
+  89% { transform: translateX(1%) skewX(-2deg); }
+  92% { transform: translateX(-1%); }
+}
+@keyframes letter-glitch {
+  0%, 90%, 100% { color: inherit; transform: none; opacity: 1; }
+  92% { color: #ff3346; transform: translateX(4%); opacity: 0.6; }
+  95% { color: #7f9e91; transform: translateX(-3%); }
+}
+.figure { animation: breathe 6s ease-in-out infinite; }
+.figure-body { animation: body-jolt 5s steps(1) infinite; }
+.figure-glitch { animation: fig-glitch 5s steps(1) infinite; }
+.figure-scan { animation: scan 4s ease-in-out infinite; }
+.letter-glitch { animation: letter-glitch 3.4s steps(1) infinite; }

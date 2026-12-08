@@ -161,7 +161,7 @@ function Download() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
-              <div aria-hidden="true" className="overflow-x-auto rounded-lg border bg-black/60 px-4 py-3 font-mono text-xs whitespace-nowrap text-muted-foreground">
+              <div aria-hidden="true" className="dark overflow-x-auto rounded-lg border border-white/10 bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-muted-foreground">
                 <span className="text-primary">$</span> curl -LO <span className="text-foreground">…/{latestApk.name}</span>
                 <br />
                 <span className="text-signal">✓</span> {formatSize(latestApk.size)} · android ≥ 10 · {latest.prerelease ? "build de test" : "stable"}
@@ -176,7 +176,7 @@ function Download() {
               </Button>
               </div>
             </CardContent>
-            <div className="mt-2 border-t bg-black/30 px-6 py-5">
+            <div className="mt-2 border-t bg-muted/50 px-6 py-5">
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold">
                 <SmartphoneIcon className="size-4" aria-hidden="true" />
                 Installation en 3 étapes
@@ -287,7 +287,7 @@ function Cta() {
   return (
     <section className="border-t py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="brackets relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-3xl border bg-black/50 px-6 py-20 text-center text-foreground sm:px-12">
+        <Reveal className="brackets relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-3xl border bg-brand-soft/60 px-6 py-20 text-center text-foreground sm:px-12">
           <Radar className="absolute top-1/2 left-1/2 -z-10 size-[640px] -translate-x-1/2 -translate-y-1/2 opacity-60" />
           <img src={logo} alt="" className="size-14 object-contain" />
           <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

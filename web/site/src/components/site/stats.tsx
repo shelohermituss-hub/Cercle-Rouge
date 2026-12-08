@@ -34,7 +34,7 @@ export function Stats() {
       <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y px-0 sm:px-6 lg:grid-cols-4 lg:divide-y-0">
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col gap-2 px-6 py-10">
-            <span className="font-mono text-4xl font-semibold tracking-tight text-primary tabular-nums [text-shadow:0_0_24px_oklch(0.62_0.22_27/45%)] sm:text-5xl">
+            <span className="font-mono text-4xl font-semibold tracking-tight text-primary tabular-nums  sm:text-5xl">
               <Count to={s.to} suffix={s.suffix} />
             </span>
             <span className="font-mono text-xs text-muted-foreground">{s.label}</span>

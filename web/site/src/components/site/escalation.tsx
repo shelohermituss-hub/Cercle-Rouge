@@ -88,7 +88,7 @@ export function Escalation() {
                   onPointerMove={onSpot}
                   className={cn(
                     "spotlight flex flex-col gap-4 rounded-2xl border p-6 transition-[opacity,background-color] duration-300 sm:p-8",
-                    i === active ? "brackets bg-card shadow-[0_0_60px_-20px] shadow-primary/40" : "bg-transparent lg:opacity-40"
+                    i === active ? "brackets bg-card shadow-[0_20px_60px_-25px] shadow-primary/50" : "bg-transparent lg:opacity-40"
                   )}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -100,7 +100,7 @@ export function Escalation() {
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
                     <span className="font-mono text-xs text-muted-foreground tabular-nums">0{i + 1}/04</span>
-                    <span className={cn("ml-auto rounded border px-2 py-0.5 font-mono text-[11px]", i === 3 ? "border-primary/40 text-primary" : i === 2 ? "border-amber-300/40 text-amber-300" : "border-signal/40 text-signal")}>
+                    <span className={cn("ml-auto rounded border px-2 py-0.5 font-mono text-[11px]", i === 3 ? "border-primary/40 text-primary" : i === 2 ? "border-amber-500/50 text-amber-600" : "border-signal/40 text-signal")}>
                       {state}
                     </span>
                   </div>

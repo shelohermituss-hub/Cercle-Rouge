@@ -28,9 +28,11 @@ export function SosDemo() {
     setState((s) => (s === "holding" ? "idle" : s))
   }
 
+  const label = state === "sent" ? "Alerte de démo envoyée" : state === "holding" ? "Continue…" : "SOS · maintenir 1,5 s"
+
   return (
     <section className="relative isolate overflow-hidden border-t py-24 sm:py-32">
-      <div className="absolute bottom-[-30%] left-1/2 -z-10 size-[50rem] -translate-x-1/2 rounded-full bg-primary/20 blur-[140px]" />
+      <div className="absolute bottom-[-30%] left-1/2 -z-10 size-[50rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]" />
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-6">
           <SectionLabel
@@ -51,20 +53,20 @@ export function SosDemo() {
               onKeyDown={(e) => (e.key === " " || e.key === "Enter") && !e.repeat && start()}
               onKeyUp={cancel}
               onContextMenu={(e) => e.preventDefault()}
-              className="group relative h-16 w-72 font-mono tracking-wide uppercase text-base touch-none overflow-hidden rounded-full bg-primary/20 font-semibold text-white ring-1 ring-primary/50 transition-transform duration-150 ease-out outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/50 active:scale-[0.97]"
+              className="group relative h-16 w-72 font-mono tracking-wide uppercase text-base touch-none overflow-hidden rounded-full bg-brand-soft font-semibold ring-1 ring-primary/50 transition-transform duration-150 ease-out outline-none select-none focus-visible:ring-4 focus-visible:ring-ring/50 active:scale-[0.97]"
             >
-              {/* Remplissage : lent à l'appui (décision), rapide au relâchement (réponse du système). */}
+              {/* Deux libellés superposés : rouge sur le fond, blanc dans le remplissage (lent à l'appui, rapide au relâchement). */}
+              <span className="relative text-primary">{label}</span>
               <span
                 aria-hidden="true"
-                className="absolute inset-0 bg-primary"
+                className="absolute inset-0 grid place-items-center bg-primary text-primary-foreground"
                 style={{
                   clipPath: state === "idle" ? "inset(0 100% 0 0)" : "inset(0 0 0 0)",
                   transition:
                     state === "holding" ? `clip-path ${HOLD_MS}ms linear` : "clip-path 200ms cubic-bezier(0.23, 1, 0.32, 1)",
                 }}
-              />
-              <span className="relative">
-                {state === "sent" ? "Alerte de démo envoyée" : state === "holding" ? "Continue…" : "SOS · maintenir 1,5 s"}
+              >
+                {label}
               </span>
             </button>
             <AnimatePresence>

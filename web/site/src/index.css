@@ -8,8 +8,8 @@
 /* Thème shadcn « neutral » ; primary = rouge de la charte Cercle Rouge (#D01F1F, texte blanc 5,4:1). */
 :root {
   --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.99 0.002 20);
+  --foreground: oklch(0.16 0.005 20);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -27,6 +27,7 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.555 0.208 27.5);
   --brand-soft: oklch(0.965 0.02 25);
+  --signal: oklch(0.52 0.15 150);
 }
 
 .dark {
@@ -157,8 +158,7 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  background: repeating-linear-gradient(to bottom, oklch(1 0 0 / 2.2%) 0 1px, transparent 1px 3px);
-  mix-blend-mode: overlay;
+  background: repeating-linear-gradient(to bottom, oklch(0 0 0 / 1.6%) 0 1px, transparent 1px 3px);
 }
 .crt::after {
   content: "";
@@ -166,7 +166,7 @@
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -182,7 +182,7 @@
   z-index: -1;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(400px circle at var(--x, 50%) var(--y, -100%), oklch(0.62 0.22 27 / 75%), transparent 45%);
+  background: radial-gradient(400px circle at var(--x, 50%) var(--y, -100%), oklch(0.6 0.22 27 / 70%), transparent 45%);
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0;
   transition: opacity 300ms ease;

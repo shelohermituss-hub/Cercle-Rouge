@@ -26,7 +26,7 @@ export function Terminal({ title, lines, className, loop = true, speed = 650 }: 
   }, [n, inView, reduce, lines.length, loop, speed])
 
   return (
-    <div ref={ref} className={cn("overflow-hidden rounded-xl border bg-black/70 font-mono text-[12px] shadow-2xl backdrop-blur-md", className)} aria-hidden="true">
+    <div ref={ref} className={cn("dark overflow-hidden rounded-xl border border-white/10 bg-neutral-950/95 text-foreground font-mono text-[12px] shadow-2xl backdrop-blur-md", className)} aria-hidden="true">
       <div className="flex items-center gap-2 border-b px-3 py-2 text-muted-foreground">
         <span className="size-2.5 rounded-full bg-primary/80" />
         <span className="size-2.5 rounded-full bg-white/15" />

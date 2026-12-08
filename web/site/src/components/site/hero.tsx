@@ -55,9 +55,9 @@ export function Hero() {
       }}
     >
       {/* Grille faible + grille vive révélée autour du curseur */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(1_0_0/4%)_1px,transparent_1px),linear-gradient(to_bottom,oklch(1_0_0/4%)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0.62_0.22_27/35%)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.62_0.22_27/35%)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(220px_circle_at_var(--mx,-999px)_var(--my,-999px),black,transparent)]" />
-      <div className="absolute top-[-20%] right-[-15%] -z-10 size-[56rem] rounded-full bg-primary/20 blur-[150px]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0_0_0/5%)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0_0_0/5%)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,oklch(0.6_0.22_27/30%)_1px,transparent_1px),linear-gradient(to_bottom,oklch(0.6_0.22_27/30%)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(220px_circle_at_var(--mx,-999px)_var(--my,-999px),black,transparent)]" />
+      <div className="absolute top-[-20%] right-[-15%] -z-10 size-[56rem] rounded-full bg-primary/10 blur-[150px]" />
 
       <motion.div style={{ opacity: fade }} className="mx-auto grid max-w-6xl items-center gap-16 px-4 pt-32 pb-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-40 lg:pb-32">
         <div className="flex flex-col items-start gap-7">
@@ -84,7 +84,7 @@ export function Hero() {
           <h1 className="text-5xl font-semibold tracking-tighter text-balance sm:text-6xl lg:text-7xl">
             <Scramble text="Si tu es en danger," trigger="mount" delay={150} duration={700} />
             <br />
-            <Scramble text="tes proches le savent." trigger="mount" delay={500} duration={900} className="text-primary [text-shadow:0_0_32px_oklch(0.62_0.22_27/55%)]" />
+            <Scramble text="tes proches le savent." trigger="mount" delay={500} duration={900} className="text-primary [text-shadow:0_0_28px_oklch(0.6_0.22_27/25%)]" />
           </h1>
 
           <motion.p
@@ -103,7 +103,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1, ease }}
           >
-            <DownloadButton className="pressable shadow-[0_0_48px_-6px] shadow-primary/80" />
+            <DownloadButton className="pressable shadow-[0_10px_40px_-10px] shadow-primary/70" />
             <Button size="lg" variant="outline" className="pressable font-mono text-sm" asChild>
               <a href="#demo">./voir-la-demo</a>
             </Button>

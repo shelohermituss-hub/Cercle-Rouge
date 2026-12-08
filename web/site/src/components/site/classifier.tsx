@@ -37,7 +37,7 @@ export function Classifier() {
           <div key={c.label} className="grid grid-cols-[1fr_3.5rem] items-center gap-3">
             <div className="flex flex-col gap-1">
               <span className="text-muted-foreground">{c.label}</span>
-              <span className="h-1 overflow-hidden rounded-full bg-white/10">
+              <span className="h-1 overflow-hidden rounded-full bg-foreground/10">
                 <span className={`block h-full rounded-full transition-[width] duration-200 ease-out ${i === 3 ? "bg-signal" : "bg-primary"}`} style={{ width: `${p[i] * 100}%` }} />
               </span>
             </div>

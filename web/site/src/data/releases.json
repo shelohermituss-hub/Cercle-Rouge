@@ -1,0 +1,33 @@
+{
+  "repo": "shelohermituss-hub/Cercle-Rouge",
+  "releases": [
+    {
+      "tag": "v0.8.2",
+      "name": "Pre-final version ",
+      "prerelease": true,
+      "publishedAt": "2026-12-04T00:51:28Z",
+      "url": "https://github.com/shelohermituss-hub/Cercle-Rouge/releases/tag/v0.8.2",
+      "apks": [
+        {
+          "name": "cercle-rouge-v0.8.2-debug.apk",
+          "size": 184725583,
+          "url": "https://github.com/shelohermituss-hub/Cercle-Rouge/releases/download/v0.8.2/cercle-rouge-v0.8.2-debug.apk"
+        }
+      ]
+    },
+    {
+      "tag": "v0.5.0",
+      "name": "Cercle Rouge v0.5.0",
+      "prerelease": true,
+      "publishedAt": "2026-11-18T23:11:56Z",
+      "url": "https://github.com/shelohermituss-hub/Cercle-Rouge/releases/tag/v0.5.0",
+      "apks": [
+        {
+          "name": "cercle-rouge-v0.5.0-verre-debug.apk",
+          "size": 104756642,
+          "url": "https://github.com/shelohermituss-hub/Cercle-Rouge/releases/download/v0.5.0/cercle-rouge-v0.5.0-verre-debug.apk"
+        }
+      ]
+    }
+  ]
+}

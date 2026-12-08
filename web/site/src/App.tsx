@@ -1,26 +1,24 @@
 import {
   ArrowRightIcon,
-  BellRingIcon,
   CheckIcon,
   DownloadIcon,
-  EarIcon,
   ExternalLinkIcon,
-  FileLockIcon,
-  HandIcon,
-  LanguagesIcon,
-  MessageSquareTextIcon,
-  MicIcon,
-  RouteIcon,
   ShieldAlertIcon,
   SmartphoneIcon,
-  UsersIcon,
-  VibrateIcon,
-  WifiOffIcon,
   XIcon,
 } from "lucide-react"
 
 import logo from "@/assets/logo.png"
-import { PhoneMockup } from "@/components/site/phone-mockup"
+import { Bento } from "@/components/site/bento"
+import { DownloadButton } from "@/components/site/download-button"
+import { Escalation } from "@/components/site/escalation"
+import { Gallery } from "@/components/site/gallery"
+import { Header } from "@/components/site/header"
+import { Hero } from "@/components/site/hero"
+import { Marquee } from "@/components/site/marquee"
+import { Reveal } from "@/components/site/reveal"
+import { SosDemo } from "@/components/site/sos-demo"
+import { Stats } from "@/components/site/stats"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -31,30 +29,8 @@ import { formatDate, formatSize, latest, releases, releasesUrl, repoUrl } from "
 
 const latestApk = latest?.apks[0]
 
-const nav = [
-  { href: "#fonctionnement", label: "Fonctionnement" },
-  { href: "#fonctions", label: "Fonctions" },
-  { href: "#vie-privee", label: "Vie privée" },
-  { href: "#faq", label: "FAQ" },
-]
 
-const steps = [
-  { icon: HandIcon, title: "Tu actives", text: "La protection ne démarre que sur ton geste. Une notification reste visible tant qu'elle est active." },
-  { icon: EarIcon, title: "Un signal est détecté", text: "Cri, choc, vitre brisée, phrase secrète, écart de trajet : l'analyse se fait sur ton téléphone." },
-  { icon: VibrateIcon, title: "On te demande d'abord", text: "Vibration et question « Es-tu en sécurité ? ». Une fausse alerte s'annule en un geste." },
-  { icon: BellRingIcon, title: "Tes proches sont prévenus", text: "Sans réponse, tes proches reçoivent un SMS et un lien de suivi temporaire avec ta position." },
-]
 
-const features = [
-  { icon: MicIcon, title: "Écoute locale", text: "L'IA reconnaît les sons de détresse directement sur le téléphone. Aucun audio n'est envoyé." },
-  { icon: MessageSquareTextIcon, title: "Phrase secrète", text: "Une phrase que toi seul·e connais déclenche l'alerte sans toucher l'écran." },
-  { icon: ShieldAlertIcon, title: "SOS en un geste", text: "Un appui long de 1,5 s sur le bouton SOS, même quand tout le reste est coupé." },
-  { icon: RouteIcon, title: "Trajet protégé", text: "Retard, détour ou arrêt anormal sur ton itinéraire : Cercle Rouge vérifie avec toi." },
-  { icon: UsersIcon, title: "Ton cercle de proches", text: "Jusqu'à 5 personnes de confiance. Elles suivent l'alerte depuis un simple lien, sans installer d'app." },
-  { icon: FileLockIcon, title: "Preuves chiffrées", text: "Les enregistrements sont chiffrés avant d'être écrits, puis effacés après la durée que tu choisis." },
-  { icon: WifiOffIcon, title: "Même sans internet", text: "Les alertes attendent le réseau et partent aussi par SMS de secours." },
-  { icon: LanguagesIcon, title: "Trois langues", text: "Français, créole haïtien et anglais. Pensé d'abord pour Haïti." },
-]
 
 const promises = [
   "Le micro ne s'ouvre que si tu as activé la protection, avec un indicateur toujours visible.",
@@ -97,27 +73,6 @@ const faq = [
   },
 ]
 
-function DownloadButton({ size = "lg" }: { size?: "lg" | "default" }) {
-  if (!latestApk) {
-    return (
-      <Button size={size} asChild>
-        <a href={releasesUrl}>
-          <DownloadIcon data-icon="inline-start" />
-          Voir les versions
-        </a>
-      </Button>
-    )
-  }
-  return (
-    <Button size={size} asChild>
-      <a href={latestApk.url} download>
-        <DownloadIcon data-icon="inline-start" />
-        Télécharger pour Android
-      </a>
-    </Button>
-  )
-}
-
 function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
@@ -125,141 +80,6 @@ function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: stri
       <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
       {text && <p className="text-lg text-pretty text-muted-foreground">{text}</p>}
     </div>
-  )
-}
-
-function Header() {
-  return (
-    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <a href="#" className="flex items-center gap-2 font-semibold tracking-tight">
-          <img src={logo} alt="" className="size-7 object-contain" />
-          Cercle Rouge
-        </a>
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
-          {nav.map((item) => (
-            <Button key={item.href} variant="ghost" size="sm" asChild>
-              <a href={item.href}>{item.label}</a>
-            </Button>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <Button variant="ghost" size="sm" className="hidden sm:inline-flex" asChild>
-            <a href={repoUrl}>GitHub</a>
-          </Button>
-          <Button size="sm" asChild>
-            <a href="#telecharger">
-              <DownloadIcon data-icon="inline-start" />
-              Télécharger
-            </a>
-          </Button>
-        </div>
-      </div>
-    </header>
-  )
-}
-
-function Hero() {
-  return (
-    <section className="relative overflow-hidden">
-      <div className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-brand-soft to-transparent" />
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24 lg:pb-28">
-        <div className="flex flex-col items-start gap-6">
-          {latest && (
-            <Badge variant="secondary" asChild>
-              <a href="#telecharger">
-                <span className="size-1.5 rounded-full bg-primary" />
-                Version de test {latest.tag} disponible
-                <ArrowRightIcon />
-              </a>
-            </Badge>
-          )}
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Si tu es en danger, <span className="text-primary">tes proches le savent.</span>
-          </h1>
-          <p className="max-w-xl text-lg text-pretty text-muted-foreground">
-            Cercle Rouge veille sur toi pendant un trajet, une sortie ou une urgence. L'application repère les signaux de
-            détresse directement sur ton téléphone, te demande d'abord si tout va bien, puis prévient les personnes de
-            confiance que tu as choisies.
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <DownloadButton />
-            <Button size="lg" variant="outline" asChild>
-              <a href="#fonctionnement">Comment ça marche</a>
-            </Button>
-          </div>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-            {["Android 10 et plus", "Écoute seulement si tu l'actives", "Français · Kreyòl · English"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <CheckIcon className="size-4 text-primary" aria-hidden="true" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <PhoneMockup />
-      </div>
-    </section>
-  )
-}
-
-function HowItWorks() {
-  return (
-    <section id="fonctionnement" className="border-t bg-muted/40 py-20 sm:py-24">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Fonctionnement"
-          title="Une alerte progressive, jamais précipitée"
-          text="Chaque étape te laisse la main. Personne n'est dérangé pour rien, et une vraie alerte n'est jamais bloquée."
-        />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ icon: Icon, title, text }, i) => (
-            <li key={title}>
-              <Card className="h-full">
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div className="grid size-10 place-items-center rounded-lg bg-brand-soft text-primary">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <span className="text-sm font-medium text-muted-foreground tabular-nums">Étape {i + 1}</span>
-                  </div>
-                  <CardTitle className="pt-3 text-lg">{title}</CardTitle>
-                  <CardDescription className="text-sm leading-relaxed">{text}</CardDescription>
-                </CardHeader>
-              </Card>
-            </li>
-          ))}
-        </ol>
-        <p className="text-center text-sm text-muted-foreground">
-          Le SOS manuel et la phrase secrète sautent la vérification : ils alertent tes proches immédiatement.
-        </p>
-      </div>
-    </section>
-  )
-}
-
-function Features() {
-  return (
-    <section id="fonctions" className="py-20 sm:py-24">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 sm:px-6">
-        <SectionHeading
-          eyebrow="Fonctions"
-          title="Tout ce qu'il faut, rien qui t'espionne"
-          text="Conçu pour les trajets de nuit, les rendez-vous, les sorties et les moments où tu ne peux pas toucher ton téléphone."
-        />
-        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="flex flex-col gap-3">
-              <div className="grid size-10 place-items-center rounded-lg border bg-card shadow-xs">
-                <Icon className="size-5 text-primary" aria-hidden="true" />
-              </div>
-              <h3 className="font-semibold">{title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   )
 }
 
@@ -272,7 +92,7 @@ function Privacy() {
           title="Ton téléphone n'est pas un mouchard"
           text="La sécurité ne doit pas coûter ta vie privée. Ces règles sont écrites dans la conception de l'application."
         />
-        <div className="grid gap-6 lg:grid-cols-2">
+        <Reveal className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">Ce que Cercle Rouge garantit</CardTitle>
@@ -313,7 +133,7 @@ function Privacy() {
               </Button>
             </CardFooter>
           </Card>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
@@ -439,6 +259,7 @@ function Faq() {
     <section id="faq" className="border-t bg-muted/40 py-20 sm:py-24">
       <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 sm:px-6">
         <SectionHeading eyebrow="FAQ" title="Questions fréquentes" />
+        <Reveal>
         <Card className="py-2">
           <CardContent>
             <Accordion type="single" collapsible>
@@ -451,6 +272,7 @@ function Faq() {
             </Accordion>
           </CardContent>
         </Card>
+        </Reveal>
       </div>
     </section>
   )
@@ -460,16 +282,21 @@ function Cta() {
   return (
     <section className="py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col items-center gap-6 rounded-2xl bg-neutral-950 px-6 py-14 text-center text-white sm:px-12">
+        <Reveal className="dark relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-3xl border bg-background px-6 py-20 text-center text-foreground sm:px-12">
+          <div aria-hidden="true" className="absolute top-1/2 left-1/2 -z-10 size-[640px] -translate-x-1/2 -translate-y-1/2">
+            {[0, 1.2, 2.4].map((d) => (
+              <span key={d} className="absolute inset-0 rounded-full border border-primary/40 motion-safe:animate-ring" style={{ animationDelay: `${d}s` }} />
+            ))}
+          </div>
           <img src={logo} alt="" className="size-14 object-contain" />
           <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
             Garde ton cercle près de toi.
           </h2>
-          <p className="max-w-lg text-pretty text-neutral-300">
+          <p className="max-w-lg text-pretty text-muted-foreground">
             Installe Cercle Rouge, choisis tes proches, et active la protection quand tu en as besoin.
           </p>
-          <DownloadButton />
-        </div>
+          <DownloadButton className="pressable" />
+        </Reveal>
       </div>
     </section>
   )
@@ -506,8 +333,12 @@ export default function App() {
       <Header />
       <main id="contenu">
         <Hero />
-        <HowItWorks />
-        <Features />
+        <Marquee />
+        <Escalation />
+        <SosDemo />
+        <Bento />
+        <Gallery />
+        <Stats />
         <Privacy />
         <Download />
         <Faq />

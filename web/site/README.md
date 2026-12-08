@@ -16,3 +16,10 @@ npm run build               # dist/
 ```
 
 Textes : pas de promesse de détection garantie (N1), les secours passent par le composeur (N4), ne remplace pas les secours.
+
+## Animations et vrais écrans
+
+- Animations : [Motion](https://motion.dev) (`motion/react`) et keyframes CSS dans `src/index.css` (courbes `--ease-out-strong`),
+  toutes figées si « réduire les animations » est activé.
+- Captures réelles de l'app (`src/assets/screens/*.webp`) :
+  `cd android && ./gradlew :app:testDebugUnitTest --tests '*VerreScreensTest*'` puis `python3 web/site/scripts/screens.py`.

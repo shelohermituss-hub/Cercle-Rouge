@@ -29,7 +29,7 @@ android {
         buildConfigField(
             "String",
             "TRACK_PAGE_URL",
-            "\"${localProps.getProperty("track.pageUrl", "https://shelohermituss-hub.github.io/Cercle-Rouge/#t=")}\""
+            "\"${localProps.getProperty("track.pageUrl", "https://cerclerouge.tech/suivi.html#t=")}\""
         )
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${localProps.getProperty("supabase.publishableKey", "")}\"")
     }

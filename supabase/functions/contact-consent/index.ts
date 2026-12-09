@@ -1,10 +1,13 @@
 // Edge Function `contact-consent` (S3.03) : page « accord.html » du proche (sans compte).
 // POST { token } → { name, status } · POST { token, decision: accept | refuse | stop } → { ok }.
-// Jeton dans le corps (jamais dans l'URL), 404 identique pour tout jeton non valable, CORS limité à GitHub Pages.
+// Jeton dans le corps (jamais dans l'URL), 404 identique pour tout jeton non valable, CORS limité à cerclerouge.tech et GitHub Pages.
 import postgres from "npm:postgres@3.4.5";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 2, idle_timeout: 20 });
-const ORIGINS = (Deno.env.get("TRACK_ALLOWED_ORIGINS") ?? "https://shelohermituss-hub.github.io").split(",").map((s) => s.trim());
+const DEFAULT_ORIGINS = ["https://cerclerouge.tech", "https://www.cerclerouge.tech", "https://shelohermituss-hub.github.io"];
+const ORIGINS = [
+  ...new Set([...DEFAULT_ORIGINS, ...(Deno.env.get("TRACK_ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim()).filter(Boolean)]),
+];
 const TOKEN = /^[A-Za-z0-9_-]{32}$/;
 
 function headers(origin: string | null): HeadersInit {

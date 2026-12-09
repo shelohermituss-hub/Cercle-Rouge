@@ -804,7 +804,7 @@ object BatteryGuide {
     }
 }
 
-private const val PRIVACY_URL = "https://shelohermituss-hub.github.io/Cercle-Rouge/confidentialite.html"
+private const val PRIVACY_URL = "https://cerclerouge.tech/confidentialite.html"
 
 /** Numéros d'urgence (1.18) : pays automatique (carte SIM) ou choisi ; chaque numéro ouvre le composeur, jamais d'appel direct. */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

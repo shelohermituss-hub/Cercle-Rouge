@@ -7,7 +7,7 @@ const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 2,
 const KEY = Deno.env.get("VONAGE_API_KEY") ?? "";
 const SECRET = Deno.env.get("VONAGE_API_SECRET") ?? "";
 const FROM = Deno.env.get("VONAGE_FROM") ?? "CercleRouge";
-const PAGE = Deno.env.get("CONSENT_PAGE_URL") ?? "https://shelohermituss-hub.github.io/Cercle-Rouge/accord.html#i=";
+const PAGE = Deno.env.get("CONSENT_PAGE_URL") ?? "https://cerclerouge.tech/accord.html#i=";
 const E164 = /^\+[1-9][0-9]{7,14}$/;
 const REF = /^[A-Za-z0-9_-]{8,64}$/;
 

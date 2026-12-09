@@ -7,7 +7,7 @@ Débloque : le lien de suivi dans les SMS.
 1. github.com → dépôt **shelohermituss-hub/Cercle-Rouge** → **Settings** → **Pages**.
 2. **Build and deployment → Source** : **GitHub Actions**.
 3. Onglet **Actions** → workflow **pages** → **Run workflow** (branche `ccr-38a56721-9a8jjx`).
-4. Vérifier que `https://shelohermituss-hub.github.io/Cercle-Rouge/` affiche « Lien invalide ou expiré » (normal sans jeton).
+4. Vérifier que `https://cerclerouge.tech/suivi.html` affiche « Lien invalide ou expiré » (normal sans jeton).
 
 → **Me dire** : « Pages OK ».
 

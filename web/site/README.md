@@ -1,6 +1,7 @@
 # Site de présentation Cercle Rouge
 
-Page publique servie par GitHub Pages : <https://shelohermituss-hub.github.io/Cercle-Rouge/>.
+Page publique : <https://cerclerouge.tech/> (Hostinger, envoi manuel du zip) et copie sur GitHub Pages
+<https://shelohermituss-hub.github.io/Cercle-Rouge/>, gardée pour les liens déjà envoyés par les anciennes APK.
 Vite + React + Tailwind v4 + composants [shadcn/ui](https://ui.shadcn.com) (style new-york, `src/components/ui`, config `components.json`).
 
 - Liens de téléchargement : `scripts/releases.mjs` lit les releases GitHub (APK) au build et écrit `src/data/releases.json`.

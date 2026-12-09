@@ -7,8 +7,11 @@
 import postgres from "npm:postgres@3.4.5";
 
 const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 2, idle_timeout: 20 });
-const ALLOWED_ORIGINS = (Deno.env.get("TRACK_ALLOWED_ORIGINS") ?? "https://shelohermituss-hub.github.io")
-  .split(",").map((s) => s.trim()).filter(Boolean);
+// Domaine principal + GitHub Pages (liens déjà envoyés par les APK distribuées), plus d'éventuelles origines en variable.
+const DEFAULT_ORIGINS = ["https://cerclerouge.tech", "https://www.cerclerouge.tech", "https://shelohermituss-hub.github.io"];
+const ALLOWED_ORIGINS = [
+  ...new Set([...DEFAULT_ORIGINS, ...(Deno.env.get("TRACK_ALLOWED_ORIGINS") ?? "").split(",").map((s) => s.trim()).filter(Boolean)]),
+];
 const TOKEN = /^[A-Za-z0-9_-]{32}$/;
 const ACTIONS = new Set(["TOOK_CONTACT", "FALSE_ALARM", "CALLED_EMERGENCY"]);
 

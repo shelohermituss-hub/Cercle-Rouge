@@ -20,7 +20,7 @@ Si l'app plante : rouvre-la, une fenêtre propose de **partager la trace du plan
 ## B. SOS et page des proches (15 min)
 | # | Faire | Attendu | Résultat |
 |---|---|---|---|
-| B1 | Accueil → appui long sur SOS → laisser le compte à rebours finir | Écran d'urgence ; le 2ᵉ téléphone reçoit un SMS avec un lien `…github.io/Cercle-Rouge/#t=…` en moins d'1 min | |
+| B1 | Accueil → appui long sur SOS → laisser le compte à rebours finir | Écran d'urgence ; le 2ᵉ téléphone reçoit un SMS avec un lien `https://cerclerouge.tech/suivi.html#t=…` en moins d'1 min | |
 | B2 | Sur le 2ᵉ téléphone, ouvrir le lien | Page « [prénom] a besoin d'aide », carte avec la position | |
 | B3 | Sur la page, « J'ai pris contact » | Dans l'app, en 15 s : « [contact] a pris contact » | |
 | B4 | Dans l'app, « Je vais bien » + PIN | Le 2ᵉ téléphone reçoit « … byen / va bien » ; la page affiche « va bien », sans position | |
